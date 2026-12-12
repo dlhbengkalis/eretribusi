@@ -1,7 +1,7 @@
 /* Service worker E-Retribusi: jaringan dulu (selalu memuat versi terbaru), cadangan dari cache bila tanpa sinyal.
    Hanya berkas dari alamat yang sama yang disimpan. Panggilan ke Apps Script tidak pernah dicegat atau disimpan. */
-var VER = 'eretribusi-v3';
-var CEGAH = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './fonts/RobotoCondensed-var.woff', './fonts/Urbanist-var.woff'];
+var VER = 'eretribusi-v4';
+var CEGAH = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './fonts/Inter-var.woff', './fonts/Urbanist-var.woff'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(CEGAH); }).then(function () { return self.skipWaiting(); }));
