@@ -828,6 +828,16 @@ table.tfull th,table.t th{background:#edf5f0}
 @media(max-width:1100px){.hx-b{grid-template-columns:1fr 1fr}.hx-b .hx-kec{grid-column:1/-1}}
 @media(max-width:700px){.hx-a,.hx-b,.hx-c{grid-template-columns:1fr}.hx-big{font-size:42px}}
 
+/* MOU: kolom No. MOU lebar, nama penanggung jawab satu baris, tombol aksi hanya ikon */
+@media(min-width:901px){
+  table.tfull th.mo,table.tfull td.mo{min-width:300px;white-space:nowrap;overflow-wrap:normal}
+  table.tfull .nw1{white-space:nowrap}
+  table.tmou th,table.tmou td{padding-left:3px;padding-right:3px}
+  table.tmou th.mo,table.tmou td.mo{min-width:0}
+}
+table.tfull #mBody .btn.sm{padding:2px 9px}
+table.tfull #mBody .btn.sm .si{margin:0}
+
 /* ---------- 14. PRATINJAU CETAK (penampil dokumen) ---------- */
 body.vw-buka{overflow:hidden}
 .vw{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;background:#f1f3f2;font-family:var(--ff)}
@@ -1826,7 +1836,7 @@ async function pageMou() {
       fld('Jenis objek', '<select id="mJenis"></select>') + fld('Kelurahan/Desa', '<select id="mKel"></select>') +
       fld('Status penandatanganan', '<select id="mTtd"><option value="">Semua status penandatanganan</option><option value="Sudah">Sudah Ditandatangani</option><option value="Belum">Belum Ditandatangani</option></select>') +
       '</div>' +
-      '<div class="tcard"><div class="tc-h"><h2>Daftar MOU</h2><div class="tc-a tc-l" id="mBadge"></div><div class="ci r" id="mInfo"></div>' + limSel('m') + '</div><div class="tw"><table class="t tfull tfit"><thead><tr><th>No</th><th>Nama Usaha/Kegiatan</th><th>Penanggung Jawab</th><th>No. MOU</th><th>Tanggal</th><th class="r">Tarif (Rp)</th><th class="c">Status Penandatanganan</th><th class="c">Dokumen<br>MOU</th><th>Aksi</th><th class="c">Cetak MOU</th></tr></thead><tbody id="mBody"></tbody></table></div></div>';
+      '<div class="tcard"><div class="tc-h"><h2>Daftar MOU</h2><div class="tc-a tc-l" id="mBadge"></div><div class="ci r" id="mInfo"></div>' + limSel('m') + '</div><div class="tw"><table class="t tfull tfit tmou"><thead><tr><th>No</th><th>Nama Usaha/Kegiatan</th><th>Penanggung Jawab</th><th class="mo">No. MOU</th><th>Tanggal</th><th class="r">Tarif (Rp)</th><th class="c">Status Penandatanganan</th><th class="c">Dokumen<br>MOU</th><th>Aksi</th><th class="c">Cetak MOU</th></tr></thead><tbody id="mBody"></tbody></table></div></div>';
     siapTabel('#mBody', []);
     pasangUrut('#mBody', 'mou', PETA_MOU, listMou); pasangLim('m', listMou);
     ['mQ', 'mJenis', 'mKel', 'mTtd'].forEach(function (i) { $('#' + i).oninput = listMou; $('#' + i).onchange = listMou; });
@@ -1856,13 +1866,13 @@ function listMou() {
   $('#mBody').innerHTML = rows.length ? rows.slice(0, batas('m', rows.length)).map(function (m, i) {
     var kosong = !m.noMou1;
     return '<tr><td data-l="No">' + (i + 1) + '</td><td data-l="Nama Usaha/Kegiatan" class="w"><b>' + esc(m.nama) + '</b><div class="id">' + esc([m.jenis, m.kel].concat(kecSembunyi() && S.user.kec.length === 1 ? [] : [m.kec]).filter(Boolean).join(' · ')) + '</div></td>' +
-      '<td data-l="Penanggung Jawab" class="w">' + (m.pj ? esc(m.pj) + (m.jabatan ? '<div class="mut">' + esc(m.jabatan) + '</div>' : '') : '-') + '</td>' +
-      '<td data-l="No. MOU" class="w">' + (kosong ? '<span class="mut">Belum diisi</span>' : esc(m.noMou1) + (m.noMou2 ? '<div class="mut">' + esc(m.noMou2) + '</div>' : '')) + '</td>' +
+      '<td data-l="Penanggung Jawab" class="w">' + (m.pj ? '<span class="nw1">' + esc(m.pj) + '</span>' + (m.jabatan ? '<div class="mut">' + esc(m.jabatan) + '</div>' : '') : '-') + '</td>' +
+      '<td data-l="No. MOU" class="w mo">' + (kosong ? '<span class="mut">Belum diisi</span>' : esc(m.noMou1) + (m.noMou2 ? '<div class="mut">' + esc(m.noMou2) + '</div>' : '')) + '</td>' +
       '<td data-l="Tanggal" class="nw">' + (m.tanggal ? tglID(m.tanggal) : '-') + '</td><td data-l="Tarif (Rp)" class="r nw">' + (m.tarif ? nf(m.tarif) : '-') + '</td>' +
       '<td data-l="Status Penandatanganan" class="c"><span class="badge b2 ' + (!kosong && m.ttd === 'Sudah' ? '' : 'amb') + '">' + (!kosong && m.ttd === 'Sudah' ? 'Sudah<br>Ditandatangani' : 'Belum<br>Ditandatangani') + '</span></td>' +
       '<td data-l="Dokumen MOU" class="c">' + (/^https:\/\//i.test(m.link) ? '<a class="dl" href="' + esc(m.link) + '" target="_blank" rel="noopener noreferrer" title="Buka dokumen MOU" aria-label="Buka dokumen MOU">' + ico('doc') + '</a>' : '<span class="mut">-</span>') + '</td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-edit="' + esc(m.id) + '">' + ico('pensil') + (kosong ? 'Isi' : 'Edit') + '</button></div></td>' +
-      '<td data-l="Cetak MOU" class="c"><button class="btn sm" data-cmou="' + esc(m.id) + '"' + (kosong ? ' disabled title="Isi data MOU terlebih dahulu"' : '') + '>🖨 Cetak</button></td></tr>';
+      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-edit="' + esc(m.id) + '" title="' + (kosong ? 'Isi data MOU' : 'Edit MOU') + '" aria-label="' + (kosong ? 'Isi data MOU' : 'Edit MOU') + '">' + ico('pensil') + '</button></div></td>' +
+      '<td data-l="Cetak MOU" class="c"><button class="btn sm" data-cmou="' + esc(m.id) + '"' + (kosong ? ' disabled title="Isi data MOU terlebih dahulu" aria-label="Cetak MOU (isi data MOU terlebih dahulu)"' : ' title="Cetak MOU" aria-label="Cetak MOU"') + '>' + vi('printer') + '</button></td></tr>';
   }).join('') : '<tr><td colspan="10" class="empty">Belum ada data MOU yang cocok.</td></tr>';
   trimBody('#mBody');
 }
