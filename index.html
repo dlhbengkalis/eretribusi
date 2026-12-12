@@ -1613,7 +1613,7 @@ async function pageObjek() {
       if (rw) { var oo = S.objek.filter(function (x) { return x.id === rw.dataset.id; })[0]; if (oo) detailObjek(oo); return; }
       var b = e.target.closest('button'); if (!b) return;
       var id = b.dataset.edit || b.dataset.del, o = S.objek.filter(function (x) { return x.id === id; })[0]; if (!o) return;
-      if (b.dataset.edit) formObjek(o); else hapusObjek(o);
+      if (b.dataset.edit) formObjek(o); else if (S.user.role === 'ADMIN') hapusObjek(o);
     };
   }
   var ro = await ambilSWR('objek', function () { return api('api_objekList', S.token); }, pageObjek, 'objek');
@@ -1651,7 +1651,7 @@ function listObjek() {
       '<td data-l="Tarif (Rp/bln)" class="r nw">' + (o.tarifEfektif ? nf(o.tarifEfektif) : '-') + '</td>' +
       '<td data-l="Penanggung Jawab">' + (o.pj ? esc(o.pj) : '-') + '</td><td data-l="Jabatan">' + (o.jabatan ? esc(o.jabatan) : '-') + '</td>' +
       '<td data-l="NIK" class="nw">' + (o.nik ? esc(o.nik) : '-') + '</td><td data-l="No HP" class="nw">' + (o.hp ? esc(o.hp) : '-') + '</td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-edit="' + esc(o.id) + '">' + ico('pensil') + 'Edit</button><button class="btn sm danger" data-del="' + esc(o.id) + '">🗑 Hapus</button></div></td></tr>';
+      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-edit="' + esc(o.id) + '">' + ico('pensil') + 'Edit</button>' + (S.user.role === 'ADMIN' ? '<button class="btn sm danger" data-del="' + esc(o.id) + '">🗑 Hapus</button>' : '') + '</div></td></tr>';
   }).join('') : '<tr><td colspan="16" class="empty">Belum ada objek yang cocok.</td></tr>';
   trimBody('#oBody');
 }
