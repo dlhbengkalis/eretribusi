@@ -330,6 +330,8 @@ th.srt.desc::after{content:' ▼';opacity:1;color:var(--g)}
 .sheet .foto img{max-height:120px;width:auto}
 .sheet .gps{padding:6px 10px;font-size:12.5px;min-height:34px}
 .g4{display:grid;gap:0 12px;grid-template-columns:repeat(4,1fr)}
+.g3e{display:grid;gap:0 12px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.g3e{grid-template-columns:1fr}}
 .g4 .s2{grid-column:span 2}.g4 .s3{grid-column:span 3}
 .g2f{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
 @media(max-width:700px){.g4{grid-template-columns:1fr 1fr}.g4 .s3{grid-column:span 2}}
@@ -2238,14 +2240,15 @@ function hapusTrx(t) {
 function formEditTrx(t) {
   var r = S.ref, L = function (x, req) { return '<label class="lbl">' + x + (req ? ' <i>*</i>' : '') + '</label>'; };
   modal('Ubah Transaksi', '<form id="fEdt" autocomplete="off"><div class="mb"><div class="card"><div class="nm">' + esc(t.nama) + '</div><div class="id">' + esc(t.id) + ' · Tarif ' + rp(t.tarif) + '</div></div>' +
-    '<div class="g4"><div>' + L('Bulan Periode', 1) + selectPeriode('e_per', t.periode) + '</div>' +
-    '<div>' + L('Tanggal Transaksi', 1) + '<input id="e_tgl" type="date" value="' + esc(t.tanggal) + '" max="' + r.hariIni + '"></div>' +
-    '<div>' + L('No. Bukti / Kuitansi', 1) + '<input id="e_bukti" maxlength="60" value="' + esc(t.noBukti) + '"></div>' +
+    '<div class="g3e"><div>' + L('Dari Bulan', 1) + selectPeriode('e_per', t.periode) + '</div>' +
+    '<div>' + L('Sampai Dengan') + '<select id="e_sd" disabled title="Satu transaksi mencakup satu bulan"><option>' + esc(periodeLabel(t.periode)) + '</option></select></div>' +
+    '<div>' + L('Tanggal Transaksi', 1) + '<input id="e_tgl" type="date" value="' + esc(t.tanggal) + '" max="' + r.hariIni + '"></div></div>' +
+    '<div class="g3e"><div>' + L('No. Bukti / Kuitansi', 1) + '<input id="e_bukti" maxlength="60" value="' + esc(t.noBukti) + '"></div>' +
     '<div>' + L('Jumlah Diterima (Rp)', 1) + '<input id="e_jml" inputmode="numeric" value="' + esc(new Intl.NumberFormat('id-ID').format(t.jumlah)) + '"></div>' +
     '<div>' + L('Metode Pembayaran', 1) + '<select id="e_met">' + r.metode.map(function (m) { return '<option' + (m === t.metode ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select></div></div>' +
-    '<div class="note">Nama usaha tidak dapat diganti. Bila salah memilih usaha, hapus transaksi lalu catat ulang. Status dan selisih dihitung ulang otomatis.</div>' +
-    '<div id="fErr" class="err" hidden></div></div>' + aksiForm('Simpan Perubahan', 'e_simpan') + '<button type="button" class="btn danger block" id="e_hapus" style="margin:0 16px 16px;width:calc(100% - 32px)">🗑 Hapus Transaksi Ini</button></form>');
-  $('#e_hapus').onclick = function () { hapusTrx(t); };
+    '<div class="note">Nama usaha tidak dapat diganti. Bila salah memilih usaha, hapus transaksi dari daftar lalu catat ulang. Satu transaksi mencakup satu bulan; status dan selisih dihitung ulang otomatis.</div>' +
+    '<div id="fErr" class="err" hidden></div></div>' + aksiForm('Simpan Perubahan', 'e_simpan') + '</form>');
+  $('#e_per').onchange = function () { $('#e_sd').innerHTML = '<option>' + esc(periodeLabel(this.value)) + '</option>'; };
   $('#e_jml').oninput = function () { var v = num(this.value); this.value = v ? new Intl.NumberFormat('id-ID').format(v) : ''; };
   $('#fEdt').onsubmit = async function (e) {
     e.preventDefault(); formErr('');
