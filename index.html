@@ -855,8 +855,9 @@ body.vw-buka{overflow:hidden}
 .vw-ib .si{width:24px;height:24px}
 .vw-stage{flex:1;overflow:auto;padding:22px 12px 30px;-webkit-overflow-scrolling:touch}
 .vw-pages{display:flex;flex-direction:column;align-items:center;width:max-content;margin:0 auto}
-.vw .pg,.vw .vw-sheet{flex:none;margin:0 0 16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.16);outline:1px solid #dde2e0}
+.vw .pg,.vw .mpg,.vw .vw-sheet{flex:none;margin:0 0 16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.16);outline:1px solid #dde2e0}
 .vw .vw-sheet{box-sizing:border-box;overflow:hidden;color:#111}
+.vw .mpg{height:297mm}.vw .mpg .mb-pr{bottom:19mm}   /* kertas A4 penuh; kotak paraf tetap di posisi yang sama dengan hasil cetak */
 @media(max-width:700px){
   .vw-pill span{display:none}.vw-pill{padding:0 12px}
   .vw-stage{padding:14px 6px 24px}
@@ -2076,7 +2077,7 @@ function htmlMou(m, logo) {
   document.body.appendChild(host);
   var pages = [];
   try {
-    var probe = document.createElement('div'); probe.style.cssText = 'height:238mm;width:1px;position:absolute'; host.appendChild(probe);
+    var probe = document.createElement('div'); probe.style.cssText = 'height:229mm;width:1px;position:absolute'; host.appendChild(probe);   // sisakan ±12 mm di atas kotak paraf agar tidak menindih kalimat
     var avail = probe.offsetHeight; host.removeChild(probe);
     var kids = [].slice.call(host.children), h = function (el) { var cs = getComputedStyle(el); return el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); };
     var cur = [], used = 0;
@@ -2906,7 +2907,7 @@ function cetakLangsung(html, ukuran, nama) {
 function pratinjauDoc(html, ukuran, nama) {
   var lama = document.getElementById('vw'); if (lama) lama.remove();
   var uk = UKURAN_KERTAS[ukuran] || UKURAN_KERTAS['A4 portrait'];
-  var isi = html.indexOf('class="pg') >= 0 ? html : '<div class="vw-sheet" style="width:' + uk[0] + 'mm;min-height:' + uk[1] + 'mm">' + html + '</div>';
+  var isi = (html.indexOf('class="pg') >= 0 || html.indexOf('class="mpg') >= 0) ? html : '<div class="vw-sheet" style="width:' + uk[0] + 'mm;min-height:' + uk[1] + 'mm">' + html + '</div>';
   var waktu = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
   var ov = document.createElement('div'); ov.id = 'vw'; ov.className = 'vw'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Pratinjau cetak');
   ov.innerHTML = '<div class="vw-bar"><img class="vw-av" alt="" src="' + LOGO + '"><div class="vw-t"><b>' + esc(nama) + '.pdf</b><span>' + esc(S.user.label || '') + ' · ' + esc(waktu) + '</span></div>' +
@@ -2914,7 +2915,7 @@ function pratinjauDoc(html, ukuran, nama) {
     '<div class="vw-stage" id="vwStage"><div class="vw-pages" id="vwPages">' + isi + '</div></div>' +
     '';
   document.body.appendChild(ov); document.body.classList.add('vw-buka');
-  var stage = $('#vwStage'), pages = $('#vwPages'), hal = [].slice.call(pages.querySelectorAll('.pg, .vw-sheet'));
+  var stage = $('#vwStage'), pages = $('#vwPages'), hal = [].slice.call(pages.querySelectorAll('.pg, .mpg, .vw-sheet'));
   function pas() {
     var lebar = Math.max.apply(null, hal.map(function (h) { return h.offsetWidth; }).concat([1]));
     pages.style.zoom = Math.max(0.3, Math.min(1, (stage.clientWidth - 24) / lebar));
