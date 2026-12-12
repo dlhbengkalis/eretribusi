@@ -221,7 +221,8 @@ table.t td.r,table.t th.r{text-align:right}
 table.t td.z{color:#9aaaa1}
 table.t td.g{color:var(--g);font-weight:700}
 /* urutan kolom */
-th.srt{cursor:pointer;user-select:none}
+th.srt{cursor:pointer;user-select:none;white-space:nowrap}
+thead th{vertical-align:middle}
 th.srt::after{content:' ↕';opacity:.35;font-size:.8em}
 th.srt.asc::after{content:' ▲';opacity:1;color:var(--g)}
 th.srt.desc::after{content:' ▼';opacity:1;color:var(--g)}
