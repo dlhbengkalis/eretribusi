@@ -2296,7 +2296,7 @@ function listTrx() {
       '<td data-l="Periode" class="nw">' + esc(periodeLabel(t.periode)) + '</td>' +
       '<td data-l="Tarif" class="r nw">' + nf(t.tarif) + '</td><td data-l="Diterima" class="r nw"><b>' + nf(t.jumlah) + '</b></td><td data-l="Selisih" class="r nw">' + signed(t.selisih) + '</td>' +
       '<td data-l="Metode">' + esc(t.metode) + '</td><td data-l="Status"><span class="badge ' + (t.status === 'Lunas' ? '' : 'red') + '">' + esc(t.status) + '</span></td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-det="' + esc(t.id) + '">Detail</button><button class="btn sm" data-kw="' + esc(t.id) + '">🖨 Kwitansi</button><button class="btn sm" data-edt="' + esc(t.id) + '">✎ Edit</button><button class="btn sm danger" data-hps="' + esc(t.id) + '">🗑 Hapus</button></div></td></tr>';
+      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-det="' + esc(t.id) + '" title="Detail transaksi" aria-label="Detail transaksi">' + ico('doc') + '</button><button class="btn sm" data-kw="' + esc(t.id) + '" title="Cetak kwitansi" aria-label="Cetak kwitansi">' + vi('printer') + '</button><button class="btn sm" data-edt="' + esc(t.id) + '" title="Edit transaksi" aria-label="Edit transaksi">' + ico('pensil') + '</button><button class="btn sm danger" data-hps="' + esc(t.id) + '" title="Hapus transaksi" aria-label="Hapus transaksi">' + vi('sampah') + '</button></div></td></tr>';
   }).join('') : '<tr><td colspan="11" class="empty">Belum ada transaksi pada filter ini.</td></tr>';
   trimBody('#tBody');
 }
