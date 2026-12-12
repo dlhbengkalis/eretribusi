@@ -2057,9 +2057,12 @@ function blokMou(m) {
   tx('Demikian perjanjian kerja sama ini dibuat dan ditandatangani di ' + esc(kab) + ' pada hari dan tanggal tersebut di atas dalam rangkap 2 (dua) bermaterai cukup, masing-masing mempunyai kekuatan hukum yang sama.', 'kp');
   B[B.length - 1].keep = true;
   var nip = st('mengetahuiNip').replace(/^NIP\.?\s*/i, '');
+  // Susunan TTD Kepala Dinas: jabatan dua baris (… HIDUP / KABUPATEN …), nama huruf besar dengan gelar tetap, NIP berawalan "NIP.", tanpa pangkat.
+  var mj = st('mengetahuiJabatan').toUpperCase(), mjc = mj.search(/\s(KABUPATEN|KOTA)\s/), mj1 = mjc > 0 ? mj.slice(0, mjc).trim() : mj, mj2 = mjc > 0 ? mj.slice(mjc).trim() : '';
+  var mn = st('mengetahuiNama'), mk = mn.indexOf(','), mnm = (mk > 0 ? mn.slice(0, mk).toUpperCase() + mn.slice(mk) : mn.toUpperCase()).replace(/\bM\.SI\b/g, 'M.Si');
   B.push({ h: '<div class="mb-ttd"><div class="mb-ttd2"><div><b>PIHAK KEDUA</b><div class="sp"></div><b>' + pihak2 + '</b></div><div><b>PIHAK KESATU</b><div class="sp"></div><b>' + esc(pj) + '</b></div></div>' +
-    '<div class="mb-mgt"><b>MENGETAHUI:</b><b>' + esc(st('mengetahuiJabatan').toUpperCase()) + '</b><div class="sp"></div><b>' + esc(st('mengetahuiNama').toUpperCase()) + '</b>' +
-    (st('mengetahuiPangkat') ? '<span>' + esc(st('mengetahuiPangkat')) + '</span>' : '') + (nip ? '<span>NIP ' + esc(nip) + '</span>' : '') + '</div></div>', akhir: true });
+    '<div class="mb-mgt"><b>MENGETAHUI :</b><b>' + esc(mj1) + '</b>' + (mj2 ? '<b>' + esc(mj2) + '</b>' : '') + '<div class="sp"></div><b>' + esc(mnm) + '</b>' +
+    (nip ? '<span>NIP. ' + esc(nip) + '</span>' : '') + '</div></div>', akhir: true });
   return B;
 }
 /** Kepala dokumen (halaman pertama): lambang daerah, logo Pihak Kesatu, judul perjanjian. */
