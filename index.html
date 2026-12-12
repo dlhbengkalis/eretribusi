@@ -1637,7 +1637,7 @@ async function pageObjek() {
       fld('Jenis objek', '<select id="oJenis"><option value="">Semua jenis objek</option>' + S.ref.jenis.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select>') +
       fld('Kelurahan/Desa', '<select id="oKel"></select>') + (PTG() ? '' : fld('Status MOU', '<select id="oMou"><option value="">Semua status MOU</option>' + Object.keys(S.ref.statusMou).map(function (k) { return '<option>' + esc(S.ref.statusMou[k]) + '</option>'; }).join('') + '</select>')) +
       '</div>' +
-      '<div class="tcard"><div class="tc-h"><h2>Daftar Objek</h2><div class="ci r" id="oInfo"></div>' + limSel('o') + '</div><div class="tw"><table class="t tfull"><thead><tr><th>No</th><th>ID Objek</th><th>Nama Usaha/Kegiatan</th><th>Jenis</th><th>Kelurahan/Desa</th><th>Kecamatan</th><th>Status Objek</th><th class="c">Status MOU</th><th>Status Penandatanganan</th><th>Metode</th><th class="c">Tarif (Rp/bln)</th><th>Penanggung Jawab</th><th>Jabatan</th><th>NIK</th><th>No HP</th><th>Aksi</th></tr></thead><tbody id="oBody"></tbody></table></div></div>';
+      '<div class="tcard"><div class="tc-h"><h2>Daftar Objek</h2><div class="ci r" id="oInfo"></div>' + limSel('o') + '</div><div class="tw"><table class="t tfull"><thead><tr><th>No</th><th>ID Objek</th><th>Nama Usaha/Kegiatan</th><th>Jenis</th><th>Kelurahan/Desa</th><th>Kecamatan</th><th>Status Objek</th><th class="c">Status MOU</th><th>Status Penandatanganan</th><th>Metode</th><th class="c">Tarif (Rp/bln)</th><th>Penanggung Jawab</th><th>Jabatan</th><th>NIK</th><th>No HP</th><th>' + (S.user.role === 'ADMIN' ? 'Aksi' : 'Edit') + '</th></tr></thead><tbody id="oBody"></tbody></table></div></div>';
     (PTG() ? ['oQ', 'oKel', 'oJenis'] : ['oQ', 'oKel', 'oMou', 'oJenis']).forEach(function (i) { $('#' + i).oninput = resetObjek; $('#' + i).onchange = resetObjek; });
     if ($('#oKec')) $('#oKec').onchange = function () { isiKelObjek(); resetObjek(); };
     $('#oAdd').onclick = function () { formObjek(null); };
@@ -1688,7 +1688,7 @@ function listObjek() {
       '<td data-l="Tarif (Rp/bln)" class="r nw">' + (o.tarifEfektif ? nf(o.tarifEfektif) : '-') + '</td>' +
       '<td data-l="Penanggung Jawab">' + (o.pj ? esc(o.pj) : '-') + '</td><td data-l="Jabatan">' + (o.jabatan ? esc(o.jabatan) : '-') + '</td>' +
       '<td data-l="NIK" class="nw">' + (o.nik ? esc(o.nik) : '-') + '</td><td data-l="No HP" class="nw">' + (o.hp ? esc(o.hp) : '-') + '</td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-edit="' + esc(o.id) + '">' + ico('pensil') + 'Edit</button>' + (S.user.role === 'ADMIN' ? '<button class="btn sm danger" data-del="' + esc(o.id) + '">🗑 Hapus</button>' : '') + '</div></td></tr>';
+      '<td data-l="' + (S.user.role === 'ADMIN' ? 'Aksi' : 'Edit') + '"><div class="aks"><button class="btn sm" data-edit="' + esc(o.id) + '" title="Edit objek" aria-label="Edit objek">' + ico('pensil') + '</button>' + (S.user.role === 'ADMIN' ? '<button class="btn sm danger" data-del="' + esc(o.id) + '" title="Hapus objek" aria-label="Hapus objek">' + vi('sampah') + '</button>' : '') + '</div></td></tr>';
   }).join('') : '<tr><td colspan="16" class="empty">Belum ada objek yang cocok.</td></tr>';
   trimBody('#oBody');
 }
@@ -1837,7 +1837,7 @@ async function pageMou() {
       fld('Jenis objek', '<select id="mJenis"></select>') + fld('Kelurahan/Desa', '<select id="mKel"></select>') +
       fld('Status penandatanganan', '<select id="mTtd"><option value="">Semua status penandatanganan</option><option value="Sudah">Sudah Ditandatangani</option><option value="Belum">Belum Ditandatangani</option></select>') +
       '</div>' +
-      '<div class="tcard"><div class="tc-h"><h2>Daftar MOU</h2><div class="tc-a tc-l" id="mBadge"></div><div class="ci r" id="mInfo"></div>' + limSel('m') + '</div><div class="tw"><table class="t tfull tfit tmou"><thead><tr><th>No</th><th>Nama Usaha/Kegiatan</th><th>Penanggung Jawab</th><th class="mo">No. MOU</th><th>Tanggal</th><th class="r">Tarif (Rp)</th><th class="c">Status Penandatanganan</th><th class="c">Dokumen<br>MOU</th><th>Aksi</th><th class="c">Cetak MOU</th></tr></thead><tbody id="mBody"></tbody></table></div></div>';
+      '<div class="tcard"><div class="tc-h"><h2>Daftar MOU</h2><div class="tc-a tc-l" id="mBadge"></div><div class="ci r" id="mInfo"></div>' + limSel('m') + '</div><div class="tw"><table class="t tfull tfit tmou"><thead><tr><th>No</th><th>Nama Usaha/Kegiatan</th><th>Penanggung Jawab</th><th class="mo">No. MOU</th><th>Tanggal</th><th class="r">Tarif (Rp)</th><th class="c">Status Penandatanganan</th><th class="c">Dokumen<br>MOU</th><th>Edit</th><th class="c">Cetak MOU</th></tr></thead><tbody id="mBody"></tbody></table></div></div>';
     siapTabel('#mBody', []);
     pasangUrut('#mBody', 'mou', PETA_MOU, listMou); pasangLim('m', listMou);
     ['mQ', 'mJenis', 'mKel', 'mTtd'].forEach(function (i) { $('#' + i).oninput = listMou; $('#' + i).onchange = listMou; });
@@ -1872,7 +1872,7 @@ function listMou() {
       '<td data-l="Tanggal" class="nw">' + (m.tanggal ? tglID(m.tanggal) : '-') + '</td><td data-l="Tarif (Rp)" class="r nw">' + (m.tarif ? nf(m.tarif) : '-') + '</td>' +
       '<td data-l="Status Penandatanganan" class="c"><span class="badge b2 ' + (!kosong && m.ttd === 'Sudah' ? '' : 'amb') + '">' + (!kosong && m.ttd === 'Sudah' ? 'Sudah<br>Ditandatangani' : 'Belum<br>Ditandatangani') + '</span></td>' +
       '<td data-l="Dokumen MOU" class="c">' + (/^https:\/\//i.test(m.link) ? '<a class="dl" href="' + esc(m.link) + '" target="_blank" rel="noopener noreferrer" title="Buka dokumen MOU" aria-label="Buka dokumen MOU">' + ico('doc') + '</a>' : '<span class="mut">-</span>') + '</td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-edit="' + esc(m.id) + '" title="' + (kosong ? 'Isi data MOU' : 'Edit MOU') + '" aria-label="' + (kosong ? 'Isi data MOU' : 'Edit MOU') + '">' + ico('pensil') + '</button></div></td>' +
+      '<td data-l="Edit"><div class="aks"><button class="btn sm" data-edit="' + esc(m.id) + '" title="' + (kosong ? 'Isi data MOU' : 'Edit MOU') + '" aria-label="' + (kosong ? 'Isi data MOU' : 'Edit MOU') + '">' + ico('pensil') + '</button></div></td>' +
       '<td data-l="Cetak MOU" class="c"><button class="btn sm" data-cmou="' + esc(m.id) + '"' + (kosong ? ' disabled title="Isi data MOU terlebih dahulu" aria-label="Cetak MOU (isi data MOU terlebih dahulu)"' : ' title="Cetak MOU" aria-label="Cetak MOU"') + '>' + vi('printer') + '</button></td></tr>';
   }).join('') : '<tr><td colspan="10" class="empty">Belum ada data MOU yang cocok.</td></tr>';
   trimBody('#mBody');
@@ -2887,7 +2887,8 @@ var VI = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>',
   zin: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/>',
-  zout: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8 11h6"/>'
+  zout: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8 11h6"/>',
+  sampah: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"/>'
 };
 function vi(n) { return '<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + VI[n] + '</svg>'; }
 
@@ -3124,8 +3125,8 @@ function listPublikasi() {
   $('#pbBody').innerHTML = rows.length ? rows.map(function (x, i) {
     return '<tr><td data-l="No">' + (i + 1) + '</td><td data-l="Judul" class="pb-j"><b>' + esc(x.judul) + '</b>' + (x.ket ? '<div class="mut">' + esc(x.ket) + '</div>' : '') + '</td>' +
       '<td data-l="Diunggah" class="nw">' + tglID(x.waktu) + '</td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-unduh="' + esc(x.id) + '">' + ico('unduh') + 'Unduh</button>' +
-      (adm ? '<button class="btn sm" data-pbedit="' + esc(x.id) + '">' + ico('pensil') + 'Edit</button><button class="btn sm danger" data-pbhps="' + esc(x.id) + '">🗑 Hapus</button>' : '') + '</div></td></tr>';
+      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-unduh="' + esc(x.id) + '" title="Unduh berkas" aria-label="Unduh berkas">' + ico('unduh') + '</button>' +
+      (adm ? '<button class="btn sm" data-pbedit="' + esc(x.id) + '" title="Edit berkas" aria-label="Edit berkas">' + ico('pensil') + '</button><button class="btn sm danger" data-pbhps="' + esc(x.id) + '" title="Hapus berkas" aria-label="Hapus berkas">' + vi('sampah') + '</button>' : '') + '</div></td></tr>';
   }).join('') : '<tr><td colspan="5" class="empty">' + ((S.pub || []).length ? 'Tidak ada berkas yang cocok.' : 'Belum ada berkas yang dipublikasikan.') + '</td></tr>';
 }
 /** Tabel Target Retribusi per bulan (Target, Terbayar, Sisa, %) digambar ke canvas lalu diunduh sebagai PNG. */
@@ -3256,7 +3257,7 @@ function listAkun() {
       '<td data-l="Peran"><span class="badge' + (a.role === 'ADMIN' ? '' : (a.role === 'PETUGAS' ? ' gray' : ' b2')) + '">' + esc(PERAN_TXT[a.role] || a.role) + '</span></td>' +
       '<td data-l="Wilayah Akses" class="w">' + (a.kec === '*' ? 'Semua kecamatan' : esc(a.kec.split(',').join(', '))) + '</td>' +
       '<td data-l="Status" class="c"><span class="badge ' + (a.aktif ? '' : 'red') + '">' + (a.aktif ? 'Aktif' : 'Nonaktif') + '</span></td>' +
-      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-akun="' + esc(a.kode) + '">' + ico('pensil') + 'Edit</button>' + (a.kode === S.user.kode ? '' : '<button class="btn sm danger" data-akunhps="' + esc(a.kode) + '">Hapus</button>') + '</div></td></tr>';
+      '<td data-l="Aksi"><div class="aks"><button class="btn sm" data-akun="' + esc(a.kode) + '" title="Edit akun" aria-label="Edit akun">' + ico('pensil') + '</button>' + (a.kode === S.user.kode ? '' : '<button class="btn sm danger" data-akunhps="' + esc(a.kode) + '" title="Hapus akun" aria-label="Hapus akun">' + vi('sampah') + '</button>') + '</div></td></tr>';
   }).join('') : '<tr><td colspan="7" class="empty">Tidak ada akun yang cocok.</td></tr>';
 }
 function acakPw() {
