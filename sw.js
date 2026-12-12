@@ -1,6 +1,6 @@
 /* Service worker E-Retribusi: jaringan dulu (selalu memuat versi terbaru), cadangan dari cache bila tanpa sinyal.
    Hanya berkas dari alamat yang sama yang disimpan. Panggilan ke Apps Script tidak pernah dicegat atau disimpan. */
-var VER = 'eretribusi-v1';
+var VER = 'eretribusi-v2';
 var CEGAH = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -16,6 +16,7 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET') return;
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
+  if (/\.apk$/i.test(u.pathname)) return;   // berkas APK diunduh langsung, tidak disimpan di cache
   e.respondWith(
     fetch(r).then(function (res) {
       if (res && res.ok) { var salin = res.clone(); caches.open(VER).then(function (c) { c.put(r, salin); }); }

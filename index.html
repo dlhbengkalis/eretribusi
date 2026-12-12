@@ -1468,12 +1468,19 @@ async function detailHome(jenis, d) {
   rows = rows.filter(function (r) { return r.p > 0; }).sort(function (a, b) { return b.p - a.p; });
   modalDaftar('Piutang', nf(rows.length) + ' objek belum lunas · <b>' + rp(d.piutang) + '</b>', rows.map(function (r) { return { k: esc(r.o.nama), s: 'Ditetapkan ' + nf(r.dt) + ' · Terbayar ' + nf(r.b), v: nf(r.p), c: 'mrh' }; }));
 }
-/** Tombol "Unduh Aplikasi": memasang PWA (kotak pasang bawaan browser bila tersedia, selain itu panduan manual). */
+/** Tombol "Unduh Aplikasi": mengunduh eretribusi.apk dari situs; bila berkasnya belum ada, jatuh ke pemasangan PWA / panduan. */
 function pasangAplikasi() {
-  if (window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone) { toast('Aplikasi sudah terpasang di perangkat ini.'); return; }
-  var t = window.__tundaPasang;
-  if (t) { window.__tundaPasang = null; t.prompt(); return; }
-  modal('Unduh Aplikasi', '<div class="card"><b>iPhone / iPad (Safari)</b><ol style="margin:6px 0 12px;padding-left:20px;line-height:1.6"><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>.</li></ol><b>Android / komputer (Chrome atau Edge)</b><ol style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Buka menu browser (titik tiga).</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Konfirmasi dengan <b>Instal</b>.</li></ol></div>');
+  var APK = 'eretribusi.apk';
+  fetch(APK, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('belum ada');
+    var a = document.createElement('a'); a.href = APK; a.download = APK; document.body.appendChild(a); a.click(); a.remove();
+    toast('Mengunduh aplikasi. Setelah selesai, buka berkasnya untuk memasang (izinkan pemasangan dari sumber ini bila diminta).');
+  }).catch(function () {
+    if (window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone) { toast('Aplikasi sudah terpasang di perangkat ini.'); return; }
+    var t = window.__tundaPasang;
+    if (t) { window.__tundaPasang = null; t.prompt(); return; }
+    modal('Unduh Aplikasi', '<div class="card"><p class="note" style="margin:0 0 10px">Berkas APK belum tersedia. Sementara itu, pasang lewat browser:</p><b>iPhone / iPad (Safari)</b><ol style="margin:6px 0 12px;padding-left:20px;line-height:1.6"><li>Ketuk tombol <b>Bagikan</b>.</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>.</li></ol><b>Android / komputer (Chrome atau Edge)</b><ol style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Buka menu browser (titik tiga).</li><li>Pilih <b>Instal aplikasi</b>.</li><li>Konfirmasi dengan <b>Instal</b>.</li></ol></div>');
+  });
 }
 /* ---- Beranda admin: widget bergaya dasbor ---- */
 function miniBars(v, warna) {
