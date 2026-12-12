@@ -1399,7 +1399,7 @@ async function masukApp(boot) {
   document.body.classList.toggle('peran-petugas', peran === 'PETUGAS');
   $('#btnSet').hidden = peran === 'PETUGAS';
   $('#btnPub').hidden = false;
-  $('#btnKelola').hidden = peran === 'PETUGAS';
+  $('#btnKelola').hidden = peran !== 'ADMIN';
   if (peran === 'PETUGAS') pasangFab();
   go('home');
   // Praambil data hanya di jaringan yang cukup cepat dan setelah beranda tampil, agar tidak berebut kecepatan dengan beranda.
@@ -1423,6 +1423,7 @@ async function keluar() {
 
 /* ================= NAVIGASI ================= */
 function go(p) {
+  if (p === 'akun' && !(S.user && S.user.role === 'ADMIN')) p = 'home';   // Kelola Akun hanya untuk Admin DLH
   S.page = p; document.body.classList.toggle('hal-home', p === 'home'); document.body.setAttribute('data-hal', p);
   if ($('#fabTrx')) $('#fabTrx').hidden = !(PTG() && (p === 'home' || p === 'trx'));
   ['home', 'objek', 'mou', 'trx', 'piutang', 'referensi', 'publikasi', 'set', 'akun'].forEach(function (x) {
