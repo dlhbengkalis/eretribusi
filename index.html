@@ -841,26 +841,15 @@ body.vw-buka{overflow:hidden}
 .vw-pill.primary{background:var(--dk);border-color:var(--dk);color:#fff}
 .vw-pill .si{width:20px;height:20px}
 .vw-ib{width:42px;height:42px;border-radius:50%;border:0;background:none;color:#1b2b27;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.vw-ib:hover,.vw-nb:hover,.vw-n:hover{background:#eef2f0}
+.vw-ib:hover{background:#eef2f0}
 .vw-ib .si{width:24px;height:24px}
-.vw-stage{flex:1;overflow:auto;padding:22px 12px 90px;-webkit-overflow-scrolling:touch}
+.vw-stage{flex:1;overflow:auto;padding:22px 12px 30px;-webkit-overflow-scrolling:touch}
 .vw-pages{display:flex;flex-direction:column;align-items:center;width:max-content;margin:0 auto}
 .vw .pg,.vw .vw-sheet{flex:none;margin:0 0 16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.16);outline:1px solid #dde2e0}
 .vw .vw-sheet{box-sizing:border-box;overflow:hidden;color:#111}
-.vw-nav{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:22px;box-shadow:0 4px 18px rgba(0,0,0,.16);padding:8px 6px;gap:2px;max-height:78vh}
-.vw-nav hr{width:80%;border:0;border-top:1px solid #e1e6e4;margin:6px 0}
-.vw-nums{overflow:auto;max-height:34vh;display:flex;flex-direction:column;gap:2px}
-.vw-n{width:44px;height:44px;border-radius:12px;border:1px solid transparent;background:none;font:500 16px var(--ff);color:#44524e;cursor:pointer;flex:none}
-.vw-n.on{border-color:#c9d1ce;background:#fff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.vw-nb{width:44px;height:40px;border:0;border-radius:12px;background:none;color:#1b2b27;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-.vw-nb .si{width:22px;height:22px}
 @media(max-width:700px){
   .vw-pill span{display:none}.vw-pill{padding:0 12px}
-  .vw-stage{padding:14px 6px 84px}
-  .vw-nav{top:auto;bottom:14px;right:50%;transform:translateX(50%);flex-direction:row;padding:4px 8px;max-height:none;max-width:94vw}
-  .vw-nums{flex-direction:row;max-height:none;max-width:34vw;overflow-x:auto;overflow-y:hidden}
-  .vw-nav hr{width:0;height:26px;border-top:0;border-left:1px solid #e1e6e4;margin:0 4px}
-  .vw-n,.vw-nb{width:40px;height:40px}
+  .vw-stage{padding:14px 6px 24px}
 }
 @media print{body.vw-buka{overflow:visible!important}.vw{display:none!important}}
 </style>
@@ -1837,7 +1826,7 @@ async function pageMou() {
       fld('Jenis objek', '<select id="mJenis"></select>') + fld('Kelurahan/Desa', '<select id="mKel"></select>') +
       fld('Status penandatanganan', '<select id="mTtd"><option value="">Semua status penandatanganan</option><option value="Sudah">Sudah Ditandatangani</option><option value="Belum">Belum Ditandatangani</option></select>') +
       '</div>' +
-      '<div class="tcard"><div class="tc-h"><h2>Daftar MOU</h2><div class="tc-a tc-l" id="mBadge"></div><div class="ci r" id="mInfo"></div>' + limSel('m') + '</div><div class="tw"><table class="t tfull tfit"><thead><tr><th>No</th><th>Nama Usaha/Kegiatan</th><th>Penanggung Jawab</th><th>No. MOU Pihak 1 / Pihak 2</th><th>Tanggal</th><th class="r">Tarif (Rp)</th><th class="c">Status Penandatanganan</th><th class="c">Dokumen<br>MOU</th><th>Aksi</th><th class="c">Cetak MOU</th></tr></thead><tbody id="mBody"></tbody></table></div></div>';
+      '<div class="tcard"><div class="tc-h"><h2>Daftar MOU</h2><div class="tc-a tc-l" id="mBadge"></div><div class="ci r" id="mInfo"></div>' + limSel('m') + '</div><div class="tw"><table class="t tfull tfit"><thead><tr><th>No</th><th>Nama Usaha/Kegiatan</th><th>Penanggung Jawab</th><th>No. MOU</th><th>Tanggal</th><th class="r">Tarif (Rp)</th><th class="c">Status Penandatanganan</th><th class="c">Dokumen<br>MOU</th><th>Aksi</th><th class="c">Cetak MOU</th></tr></thead><tbody id="mBody"></tbody></table></div></div>';
     siapTabel('#mBody', []);
     pasangUrut('#mBody', 'mou', PETA_MOU, listMou); pasangLim('m', listMou);
     ['mQ', 'mJenis', 'mKel', 'mTtd'].forEach(function (i) { $('#' + i).oninput = listMou; $('#' + i).onchange = listMou; });
@@ -1889,7 +1878,7 @@ function cetakMou() {
   var html = lapHtml({
     judul: 'Laporan Register MOU', fl: 'Laporan MOU', sub: subLap(ex), kec: ex[0] && ex[0].indexOf('Kecamatan ') === 0 ? ex[0] : '',
     kiri: 'Jumlah MOU sudah ditandatangani: ' + sudah + ' | Total tarif/bulan: Rp ' + nfi(tot) + ' | Total tarif/tahun: Rp ' + nfi(tot * 12),
-    cols: [['No', 4], ['Nama Usaha / Kegiatan<br>Alamat', 32], ['Kecamatan', 11], ['Nomor MOU<br>Pihak Pertama /<br>Pihak Kedua', 20], ['Tanggal MOU', 9], ['Tarif/Bulan<br>(Rp)', 12], ['Tarif/Tahun<br>(Rp)', 12]],
+    cols: [['No', 4], ['Nama Usaha / Kegiatan<br>Alamat', 32], ['Kecamatan', 11], ['No. MOU', 20], ['Tanggal MOU', 9], ['Tarif/Bulan<br>(Rp)', 12], ['Tarif/Tahun<br>(Rp)', 12]],
     rows: rows.map(function (m, i) {
       var alm = [m.alamat, m.kel].filter(function (x) { return x && String(x).trim(); }).join(', ');
       return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(m.nama) + '<br><span style="font-size:.92em;color:#444">' + esc(alm || '-') + '</span></td><td>' + esc(m.kec || '-') + '</td><td>' + esc(m.noMou1 || '-') + '<br>' + esc(m.noMou2 || '-') + '</td><td class="c">' + (m.tanggal ? tglID(m.tanggal) : '-') + '</td><td class="r">' + (m.tarif ? nfi(m.tarif) : '-') + '</td><td class="r">' + (m.tarif ? nfi(m.tarif * 12) : '-') + '</td></tr>';
@@ -2913,37 +2902,22 @@ function pratinjauDoc(html, ukuran, nama) {
   ov.innerHTML = '<div class="vw-bar"><img class="vw-av" alt="" src="' + LOGO + '"><div class="vw-t"><b>' + esc(nama) + '.pdf</b><span>' + esc(S.user.label || '') + ' · ' + esc(waktu) + '</span></div>' +
     '<div class="vw-act"><button type="button" class="vw-pill primary" id="vwCetak">' + vi('printer') + '<span>Cetak / Simpan PDF</span></button><button type="button" class="vw-ib" id="vwTutup" aria-label="Tutup pratinjau">' + vi('x') + '</button></div></div>' +
     '<div class="vw-stage" id="vwStage"><div class="vw-pages" id="vwPages">' + isi + '</div></div>' +
-    '<div class="vw-nav" id="vwNav"><div class="vw-nums" id="vwNums"></div><hr><button type="button" class="vw-nb" id="vwAtas" aria-label="Halaman sebelumnya">' + vi('up') + '</button><button type="button" class="vw-nb" id="vwBawah" aria-label="Halaman berikutnya">' + vi('down') + '</button><hr>' +
-    '<button type="button" class="vw-nb" id="vwZin" aria-label="Perbesar">' + vi('zin') + '</button><button type="button" class="vw-nb" id="vwZout" aria-label="Perkecil">' + vi('zout') + '</button></div>';
+    '';
   document.body.appendChild(ov); document.body.classList.add('vw-buka');
-  var stage = $('#vwStage'), pages = $('#vwPages'), hal = [].slice.call(pages.querySelectorAll('.pg, .vw-sheet')), z = 1, manual = false, aktif = 0;
-  $('#vwNums').innerHTML = hal.map(function (_, i) { return '<button type="button" class="vw-n" data-i="' + i + '" aria-label="Halaman ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('');
-  function pasang() { pages.style.zoom = z; }
-  function pas() { var lebar = Math.max.apply(null, hal.map(function (h) { return h.offsetWidth; }).concat([1])); z = Math.max(0.3, Math.min(1, (stage.clientWidth - 24) / lebar)); pasang(); }
-  function tandai() {
-    var st = stage.getBoundingClientRect().top, a = 0;
-    hal.forEach(function (h, i) { if (h.getBoundingClientRect().top <= st + stage.clientHeight * 0.35) a = i; });
-    aktif = a; [].forEach.call(ov.querySelectorAll('.vw-n'), function (b, i) { b.classList.toggle('on', i === a); });
+  var stage = $('#vwStage'), pages = $('#vwPages'), hal = [].slice.call(pages.querySelectorAll('.pg, .vw-sheet'));
+  function pas() {
+    var lebar = Math.max.apply(null, hal.map(function (h) { return h.offsetWidth; }).concat([1]));
+    pages.style.zoom = Math.max(0.3, Math.min(1, (stage.clientWidth - 24) / lebar));
   }
-  function ke(i) {
-    i = Math.max(0, Math.min(hal.length - 1, i));
-    stage.scrollTo({ top: stage.scrollTop + hal[i].getBoundingClientRect().top - stage.getBoundingClientRect().top - 12, behavior: 'smooth' });
-  }
-  function tutup() { ov.remove(); document.body.classList.remove('vw-buka'); document.removeEventListener('keydown', tombol); window.removeEventListener('resize', ubah); }
+  function tutup() { ov.remove(); document.body.classList.remove('vw-buka'); document.removeEventListener('keydown', tombol); window.removeEventListener('resize', pas); }
   function tombol(e) { if (e.key === 'Escape' && !document.body.classList.contains('printing')) tutup(); }
-  function ubah() { if (!manual) { pas(); tandai(); } }
   ov.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.id === 'vwTutup') tutup();
     else if (b.id === 'vwCetak') cetakLangsung(html, ukuran, nama);
-    else if (b.id === 'vwAtas') ke(aktif - 1);
-    else if (b.id === 'vwBawah') ke(aktif + 1);
-    else if (b.id === 'vwZin') { manual = true; z = Math.min(2, z + 0.1); pasang(); }
-    else if (b.id === 'vwZout') { manual = true; z = Math.max(0.3, z - 0.1); pasang(); }
-    else if (b.dataset.i != null) ke(Number(b.dataset.i));
   };
-  stage.onscroll = tandai; document.addEventListener('keydown', tombol); window.addEventListener('resize', ubah);
-  pas(); tandai(); $('#vwCetak').focus();
+  document.addEventListener('keydown', tombol); window.addEventListener('resize', pas);
+  pas(); $('#vwCetak').focus();
 }
 /** Semua menu cetak: tampilkan pratinjau dulu; pengguna menekan "Cetak / Simpan PDF" untuk mencetak. */
 function printDoc(html, ukuran, judul, w, langsung) {
