@@ -397,6 +397,10 @@ a.dl .si{width:16px;height:16px}
 .lp tr.tot td.tl{text-align:left}
 .lp.rapat td,.lp.rapat th{font-size:8pt;padding-left:1.2mm;padding-right:1.2mm}
 .lp tr{break-inside:avoid}
+/* Rekap Penerimaan Retribusi: teks baris diperbesar (rekap bulanan lebih besar; rekap tahunan dibatasi lebar 12 kolom bulan) */
+.lp.rekap td{font-size:11pt;padding:1mm 3mm}.lp.rekap th{font-size:10.5pt;padding:2.2mm 1.5mm}.lp.rekap tr.tot td{font-size:11pt;padding:1.8mm 3mm}
+.lp.rekap.rapat td{font-size:9pt;padding:1.1mm .5mm}.lp.rekap.rapat th{font-size:8.5pt;padding:2.2mm .5mm}.lp.rekap.rapat tr.tot td{font-size:8.5pt;padding:1.9mm .5mm;letter-spacing:-.1pt}
+.lp.rekap td:nth-child(2){padding-left:2.4mm}.lp.rekap.rapat td:nth-child(2){padding-left:1.6mm}
 .lp.thn td,.lp.thn th{font-size:7.5pt;padding-left:.8mm;padding-right:.8mm}
 .lp.thn th{padding-top:1.6mm;padding-bottom:1.6mm}
 .lp.thn td.nu{padding-left:2mm;text-align:left;font-weight:400}
@@ -2641,7 +2645,7 @@ function htmlRekap(rows, jn, th, bl) {
   var tgl = /^\d{4}-\d{2}-\d{2}$/.test(st('tglAcuan')) ? st('tglAcuan') : waktuLokal().slice(0, 10);
   var kab = kabTeks().replace(/^(kabupaten|kota)\s+/i, '');
   var html = lapHtml({
-    judul: 'Rekap Penerimaan Retribusi', satu: true, fl: jn === 'b' ? 'Rekap Retribusi Bulanan' : 'Rekap Retribusi Tahunan', nominal: true, rapat: jn !== 'b', sub: (jn === 'b' ? BLN_PJG[bl - 1] + ' ' + th + '  |  ' : '') + 'Tahun Anggaran ' + th, cols: cols, rows: body, foot: foot,
+    judul: 'Rekap Penerimaan Retribusi', satu: true, rekap: true, fl: jn === 'b' ? 'Rekap Retribusi Bulanan' : 'Rekap Retribusi Tahunan', nominal: true, rapat: jn !== 'b', sub: (jn === 'b' ? BLN_PJG[bl - 1] + ' ' + th + '  |  ' : '') + 'Tahun Anggaran ' + th, cols: cols, rows: body, foot: foot,
     tempatTgl: kab + ',     ' + BLN_PJG[Number(tgl.slice(5, 7)) - 1] + ' ' + tgl.slice(0, 4)
   });
   if (takTerpetakan) toast('Perhatian: transaksi senilai ' + rp(takTerpetakan) + ' dari kecamatan di luar daftar UPT tidak ikut dihitung.', true);
@@ -2835,7 +2839,7 @@ function ttdKepala(kecTeks, tempatTgl) {
 /** Laporan resmi: o = {judul, sub, kiri, fl, nominal, cols:[[label(html),lebar%]], rows, foot}. Dipecah per halaman oleh paginasi(). */
 function lapHtml(o) {
   var adm = S.user.role === 'ADMIN';
-  return '<div class="lp' + (o.rapat ? ' rapat' : '') + (o.thn ? ' thn' : '') + '" data-fl="' + esc(o.fl || o.judul) + '"' + (o.ringkas ? ' data-ft="hal"' : '') + (o.satu ? ' data-satu="1"' : '') + '><div class="lh">' + kopHtml() +
+  return '<div class="lp' + (o.rekap ? ' rekap' : '') + (o.rapat ? ' rapat' : '') + (o.thn ? ' thn' : '') + '" data-fl="' + esc(o.fl || o.judul) + '"' + (o.ringkas ? ' data-ft="hal"' : '') + (o.satu ? ' data-satu="1"' : '') + '><div class="lh">' + kopHtml() +
     '<h2>' + esc(o.judul) + '</h2><div class="bar2"><div><div class="sb">' + esc(o.sub) + '</div>' + (o.kiri ? '<div class="kiri">' + esc(o.kiri) + '</div>' : '') + '</div>' +
     (o.ringkas ? '<div class="ps"><i>Dalam satuan rupiah (Rp).</i></div>' : '<div class="ps">Posisi per ' + tglPanjang(posisiIso()) + (o.nominal ? '<br>Nominal dalam rupiah' : '') + '</div>') + '</div></div>' +
     '<table><colgroup>' + o.cols.map(function (c) { return '<col style="width:' + c[1] + '%">'; }).join('') + '</colgroup>' +
