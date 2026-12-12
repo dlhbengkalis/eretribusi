@@ -747,7 +747,7 @@ body.peran-petugas[data-hal=home] main,body.peran-petugas[data-hal=trx] main{pad
 @media(max-width:420px){.pm .sic{display:none}}
 
 /* ---------- 12. TEMA BARU: menu samping gelap, panel utama bersudut bulat, kartu putih ---------- */
-:root{--ff2:"Poppins","Inter",var(--ff);--acc:#37c47f;--dk:#0e3a30;--sb:#0c352c;--sbw:236px;--bg:#f1f7f4;--line:#e3ece7}
+:root{--ff2:"Poppins","Inter",var(--ff);--acc:#37c47f;--dk:#0e3a30;--sb:#0c352c;--sbw:190px;--bg:#f1f7f4;--line:#e3ece7}
 .ph h1,.tc-h h2,.kpi .card.k b.kv2,.sb-t b{font-family:var(--ff2);font-stretch:normal}
 .ph h1{font-weight:600;letter-spacing:0}
 .tc-h h2{font-weight:600;font-size:17px}
@@ -761,17 +761,19 @@ table.tfull th,table.t th{background:#edf5f0}
   body:has(#vMain:not([hidden])){background:linear-gradient(180deg,#0f4137,#0a2f27) fixed}
   body:has(#vMain:not([hidden]))::before{display:none}
   html:has(#vMain:not([hidden])){background:#0a2f27}
-  .side{background:none;padding:22px 14px 16px}
+  .side{background:none;padding:22px 10px 16px}
+  .sb-ak small{max-width:84px}
+  .sb-ak b{font-size:13px}
   .sb-brand{border-bottom:0;padding:0 6px 6px;margin-bottom:4px}
-  .sb-t b{font-weight:600;font-size:19px}
+  .sb-t b{font-weight:600;font-size:17px}
   .sb-tg{top:30px}
   .nav::before,.sb-bot::before{display:block;font-size:10.5px;letter-spacing:.9px;color:rgba(255,255,255,.5);padding:10px 8px 8px;font-weight:600}
   .nav::before{content:'NAVIGASI'}
   .sb-bot::before{content:'AKUN PENGGUNA'}
   .nav{gap:6px}
-  .nav button,.sb-it{padding:7px 10px 7px 8px;border-radius:18px;font-weight:500;font-size:13.5px;color:#e6f2ec}
-  .sb-it{padding:9px 14px}
-  .nav button .ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.09);align-items:center;justify-content:center}
+  .nav button,.sb-it{gap:10px;padding:6px 8px 6px 6px;border-radius:18px;font-weight:500;font-size:13.5px;color:#e6f2ec}
+  .sb-it{padding:9px 12px}
+  .nav button .ic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.09);align-items:center;justify-content:center}
   .nav button .ic .si{width:17px;height:17px}
   .nav button.on,.sb-it.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
   .nav button.on .ic{background:rgba(255,255,255,.2)}
