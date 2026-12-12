@@ -868,6 +868,25 @@ body.vw-buka{overflow:hidden}
   .vw-stage{padding:14px 6px 24px}
 }
 @media print{body.vw-buka{overflow:visible!important}.vw{display:none!important}}
+
+/* ---------- 15. KALENDER PEMILIH TANGGAL (semua isian tanggal) ---------- */
+#kal{position:fixed;z-index:3000;width:300px;max-width:calc(100vw - 24px);background:#fff;border-radius:16px;box-shadow:0 12px 36px rgba(14,58,48,.22),0 0 0 1px rgba(14,58,48,.06);padding:14px 14px 12px;font-family:var(--ff2);font-stretch:normal;color:#2f4a52;user-select:none}
+#kal[hidden]{display:none}
+#kal .kal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#kal .kal-t{font-weight:600;font-size:15px;color:#27424a}
+#kal .kal-n{width:32px;height:32px;border:0;background:none;border-radius:10px;color:#4b6770;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#kal .kal-n:hover{background:#eef3f5}
+#kal .kal-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
+#kal .kal-w{font-size:12.5px;color:#9db0b6;padding:6px 0}
+#kal .kal-d{height:36px;margin:0 auto;width:36px;border:0;background:none;border-radius:11px;font:inherit;font-size:14.5px;color:#3d5861;cursor:pointer}
+#kal .kal-d:hover:not(:disabled):not(.kal-on){background:#eef3f5}
+#kal .kal-d.kal-on{background:#000;color:#fff}
+#kal .kal-d.kal-hr:not(.kal-on){box-shadow:inset 0 0 0 1.5px #b9c9ce}
+#kal .kal-d:disabled{color:#c6d1d5;cursor:default}
+#kal .kal-f{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #eef3f5}
+#kal .kal-f button{border:0;background:none;font:inherit;font-size:13px;color:#14684d;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:8px}
+#kal .kal-f button:hover{background:#eef6f2}
+input[type=date]{cursor:pointer}
 </style>
 
   <style id="pgStyle"></style>
@@ -2955,6 +2974,78 @@ function printDoc(html, ukuran, judul, w, langsung) {
   if (w && !w.closed) { try { w.close(); } catch (e2) { /* abaikan */ } }
   pratinjauDoc(html, ukuran, nama);
 }
+/* ===== Kalender pemilih tanggal: menggantikan kalender bawaan browser pada semua input[type=date] ===== */
+(function () {
+  var BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var HR = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  var box = null, cur = null, vy = 0, vm = 0;
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(y, m, d) { return y + '-' + p2(m + 1) + '-' + p2(d); }
+  function hariIni() { var d = new Date(); return iso(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function tutup() { if (box) box.hidden = true; cur = null; }
+  function pasang() {
+    if (box) return box;
+    box = document.createElement('div'); box.id = 'kal'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Pilih tanggal');
+    document.body.appendChild(box);
+    box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !cur) return;
+      var a = b.getAttribute('data-a');
+      if (a === 'prev') { vm--; if (vm < 0) { vm = 11; vy--; } gambar(); }
+      else if (a === 'next') { vm++; if (vm > 11) { vm = 0; vy++; } gambar(); }
+      else if (a === 'hari') { pilih(hariIni()); }
+      else if (a === 'hapus') { pilih(''); }
+      else if (b.getAttribute('data-d')) { pilih(b.getAttribute('data-d')); }
+    });
+    return box;
+  }
+  function pilih(v) {
+    var el = cur; if (!el) return;
+    var mn = el.getAttribute('min'), mx = el.getAttribute('max');
+    if (v && ((mn && v < mn) || (mx && v > mx))) return;
+    el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+    tutup(); try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function gambar() {
+    var el = cur, mn = el.getAttribute('min'), mx = el.getAttribute('max'), sel = el.value, hi = hariIni();
+    var h = '<div class="kal-h"><button type="button" class="kal-n" data-a="prev" aria-label="Bulan sebelumnya">&#8249;</button><div class="kal-t">' + BLN[vm] + ' ' + vy + '</div><button type="button" class="kal-n" data-a="next" aria-label="Bulan berikutnya">&#8250;</button></div><div class="kal-g">';
+    HR.forEach(function (x) { h += '<div class="kal-w">' + x + '</div>'; });
+    var awal = new Date(vy, vm, 1).getDay(), jml = new Date(vy, vm + 1, 0).getDate(), i, d, v, dis;
+    for (i = 0; i < awal; i++) h += '<div></div>';
+    for (d = 1; d <= jml; d++) {
+      v = iso(vy, vm, d); dis = (mn && v < mn) || (mx && v > mx);
+      h += '<button type="button" class="kal-d' + (v === sel ? ' kal-on' : '') + (v === hi ? ' kal-hr' : '') + '" data-d="' + v + '"' + (dis ? ' disabled' : '') + '>' + d + '</button>';
+    }
+    h += '</div><div class="kal-f"><button type="button" data-a="hari">Hari ini</button>' + (el.required ? '' : '<button type="button" data-a="hapus">Hapus</button>') + '</div>';
+    box.innerHTML = h;
+  }
+  function buka(el) {
+    pasang(); cur = el;
+    var v = el.value || hariIni(), mx = el.getAttribute('max');
+    if (!el.value && mx && hariIni() > mx) v = mx;
+    vy = Number(v.slice(0, 4)); vm = Number(v.slice(5, 7)) - 1;
+    gambar(); box.hidden = false;
+    var r = el.getBoundingClientRect(), w = box.offsetWidth, hh = box.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var x = Math.min(Math.max(12, r.left), vw - w - 12), y = r.bottom + 6;
+    if (y + hh > vh - 8) y = (r.top - hh - 6 >= 8) ? r.top - hh - 6 : Math.max(8, vh - hh - 8);
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.matches && t.matches('input[type=date]')) t.readOnly = true; }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('input[type=date]') && !t.disabled) { e.preventDefault(); if (cur === t && box && !box.hidden) tutup(); else buka(t); return; }
+    if (box && !box.hidden && !box.contains(t)) tutup();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (e.key === 'Escape' && box && !box.hidden) { tutup(); return; }
+    if (t && t.matches && t.matches('input[type=date]') && !t.disabled && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) { e.preventDefault(); buka(t); }
+  }, true);
+  window.addEventListener('resize', tutup);
+  window.addEventListener('scroll', function (e) { if (box && !box.hidden && !box.contains(e.target)) tutup(); }, true);
+})();
+
 function terbilang(n) {
   var s = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
   function t(n) {
