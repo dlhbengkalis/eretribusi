@@ -2640,7 +2640,7 @@ function htmlRekap(rows, jn, th, bl) {
   var tgl = /^\d{4}-\d{2}-\d{2}$/.test(st('tglAcuan')) ? st('tglAcuan') : waktuLokal().slice(0, 10);
   var kab = kabTeks().replace(/^(kabupaten|kota)\s+/i, '');
   var html = lapHtml({
-    judul: 'Rekap Penerimaan Retribusi', fl: jn === 'b' ? 'Rekap Retribusi Bulanan' : 'Rekap Retribusi Tahunan', nominal: true, rapat: jn !== 'b', sub: (jn === 'b' ? BLN_PJG[bl - 1] + ' ' + th + '  |  ' : '') + 'Tahun Anggaran ' + th, cols: cols, rows: body, foot: foot,
+    judul: 'Rekap Penerimaan Retribusi', satu: true, fl: jn === 'b' ? 'Rekap Retribusi Bulanan' : 'Rekap Retribusi Tahunan', nominal: true, rapat: jn !== 'b', sub: (jn === 'b' ? BLN_PJG[bl - 1] + ' ' + th + '  |  ' : '') + 'Tahun Anggaran ' + th, cols: cols, rows: body, foot: foot,
     tempatTgl: kab + ',     ' + BLN_PJG[Number(tgl.slice(5, 7)) - 1] + ' ' + tgl.slice(0, 4)
   });
   if (takTerpetakan) toast('Perhatian: transaksi senilai ' + rp(takTerpetakan) + ' dari kecamatan di luar daftar UPT tidak ikut dihitung.', true);
@@ -2834,7 +2834,7 @@ function ttdKepala(kecTeks, tempatTgl) {
 /** Laporan resmi: o = {judul, sub, kiri, fl, nominal, cols:[[label(html),lebar%]], rows, foot}. Dipecah per halaman oleh paginasi(). */
 function lapHtml(o) {
   var adm = S.user.role === 'ADMIN';
-  return '<div class="lp' + (o.rapat ? ' rapat' : '') + (o.thn ? ' thn' : '') + '" data-fl="' + esc(o.fl || o.judul) + '"' + (o.ringkas ? ' data-ft="hal"' : '') + '><div class="lh">' + kopHtml() +
+  return '<div class="lp' + (o.rapat ? ' rapat' : '') + (o.thn ? ' thn' : '') + '" data-fl="' + esc(o.fl || o.judul) + '"' + (o.ringkas ? ' data-ft="hal"' : '') + (o.satu ? ' data-satu="1"' : '') + '><div class="lh">' + kopHtml() +
     '<h2>' + esc(o.judul) + '</h2><div class="bar2"><div><div class="sb">' + esc(o.sub) + '</div>' + (o.kiri ? '<div class="kiri">' + esc(o.kiri) + '</div>' : '') + '</div>' +
     (o.ringkas ? '<div class="ps"><i>Dalam satuan rupiah (Rp).</i></div>' : '<div class="ps">Posisi per ' + tglPanjang(posisiIso()) + (o.nominal ? '<br>Nominal dalam rupiah' : '') + '</div>') + '</div></div>' +
     '<table><colgroup>' + o.cols.map(function (c) { return '<col style="width:' + c[1] + '%">'; }).join('') + '</colgroup>' +
@@ -2864,19 +2864,28 @@ function paginasi(html) {
     var fl = lp.getAttribute('data-fl') || '', hal = lp.getAttribute('data-ft') === 'hal', cg = tbl.querySelector('colgroup').outerHTML, th = tbl.tHead.outerHTML;
     var thH = tbl.tHead.offsetHeight, headH = head.offsetHeight, ttdH = ttd ? ttd.offsetHeight : 0;
     var rows = [].slice.call(tbl.tBodies[0].rows), pages = [], cur = { head: true, rows: [] }, used = headH + thH;
+    var satu = lp.getAttribute('data-satu') === '1';   // laporan yang harus muat satu halaman: perkecil isi bila perlu
+    if (satu) {
+      var tot1 = lp.offsetHeight, z1 = tot1 > avail ? Math.max(0.5, avail / tot1 * 0.97) : 1;
+      rows = [];   // seluruh baris tetap pada satu halaman
+      pages.push({ head: true, rows: [].slice.call(tbl.tBodies[0].rows).map(function (r) { return r.outerHTML; }), ttd: !!ttd, zoom: z1 });
+      cur = null;
+    }
     rows.forEach(function (r) {
       var h = r.offsetHeight;
       if (cur.rows.length && used + h > avail) { pages.push(cur); cur = { head: false, rows: [] }; used = thH; }
       cur.rows.push(r.outerHTML); used += h;
     });
     var ttdSendiri = false;
-    if (ttd && used + ttdH > avail) ttdSendiri = true;
-    pages.push(cur);
-    if (ttdSendiri) pages.push({ head: false, rows: [], ttd: true });
-    else if (ttd) cur.ttd = true;
+    if (!satu) {
+      if (ttd && used + ttdH > avail) ttdSendiri = true;
+      pages.push(cur);
+      if (ttdSendiri) pages.push({ head: false, rows: [], ttd: true });
+      else if (ttd) cur.ttd = true;
+    }
     var tgl = tglPanjang(waktuLokal().slice(0, 10)), n = pages.length;
     return pages.map(function (p, i) {
-      return '<section class="pg"><div class="' + lp.className + '">' + (p.head ? head.outerHTML : '') +
+      return '<section class="pg"><div class="' + lp.className + '"' + (p.zoom && p.zoom < 1 ? ' style="zoom:' + p.zoom.toFixed(3) + '"' : '') + '>' + (p.head ? head.outerHTML : '') +
         (p.rows.length ? '<table>' + cg + th + '<tbody>' + p.rows.join('') + '</tbody></table>' : '') + (p.ttd && ttd ? ttd.outerHTML : '') + '</div>' +
         '<div class="pg-ft' + (hal ? ' hal' : '') + '">' + (hal ? '<span>Halaman ' + (i + 1) + ' dari ' + n + '</span>' : '<span>E-Retribusi | ' + fl + '</span><span>Halaman ' + (i + 1) + ' dari ' + n + '</span><span>Tanggal cetak ' + tgl + '</span>') + '</div></section>';
     }).join('');
