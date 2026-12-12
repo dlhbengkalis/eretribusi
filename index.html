@@ -507,6 +507,7 @@ a.dl .si{width:16px;height:16px}
 .mb-ttd .sp{height:22mm}
 .mb-mgt{margin-top:7mm}.mb-mgt b,.mb-mgt span{display:block}.mb-mgt span{font-weight:400}
 .mb-pr{position:absolute;right:25mm;bottom:13mm;width:64mm}
+.mb-hal{position:absolute;right:25mm;bottom:6mm;width:64mm;text-align:center;font-size:9pt;line-height:1.2}
 .mb-pr table{width:100%;border-collapse:collapse;font-size:7.5pt;text-align:center;line-height:1.2}
 .mb-pr td{border:.6pt solid #000;padding:1mm;width:50%}
 .mb-pr tr:last-child td{height:11mm}
@@ -857,7 +858,7 @@ body.vw-buka{overflow:hidden}
 .vw-pages{display:flex;flex-direction:column;align-items:center;width:max-content;margin:0 auto}
 .vw .pg,.vw .mpg,.vw .vw-sheet{flex:none;margin:0 0 16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.16);outline:1px solid #dde2e0}
 .vw .vw-sheet{box-sizing:border-box;overflow:hidden;color:#111}
-.vw .mpg{height:297mm}.vw .mpg .mb-pr{bottom:19mm}   /* kertas A4 penuh; kotak paraf tetap di posisi yang sama dengan hasil cetak */
+.vw .mpg{height:297mm}.vw .mpg .mb-pr{bottom:19mm}.vw .mpg .mb-hal{bottom:12mm}   /* kertas A4 penuh; kotak paraf tetap di posisi yang sama dengan hasil cetak */
 @media(max-width:700px){
   .vw-pill span{display:none}.vw-pill{padding:0 12px}
   .vw-stage{padding:14px 6px 24px}
@@ -2093,7 +2094,7 @@ function htmlMou(m, logo) {
     pages.push(cur);
   } finally { document.body.removeChild(host); }
   var paraf = '<div class="mb-pr"><table><tr><td>Paraf<br>PIHAK KESATU</td><td>Paraf<br>PIHAK KEDUA</td></tr><tr><td></td><td></td></tr></table></div>';
-  return pages.map(function (p, i) { return '<section class="mpg"><div class="mpg-b">' + p.join('') + '</div>' + (i < pages.length - 1 ? paraf : '') + '</section>'; }).join('');
+  return pages.map(function (p, i) { return '<section class="mpg"><div class="mpg-b">' + p.join('') + '</div>' + (i < pages.length - 1 ? paraf : '') + '<div class="mb-hal">Halaman ' + (i + 1) + '/' + pages.length + '</div></section>'; }).join('');
 }
 async function formMou(m) {
   if (!(await muatMouCepat()) || !(await muatObjekCepat())) return;
