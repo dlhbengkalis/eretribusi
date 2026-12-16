@@ -898,6 +898,8 @@ body.kadis-hp .nav button[data-go=referensi],body.kadis-hp .nav button[data-go=p
 body.kadis-hp #pTrx .ph-a,body.kadis-hp #pTrx .fcard>.fld:not(:nth-child(2)),body.kadis-hp #pTrx .tcard{display:none!important}
 body.kadis-hp #pObjek .ph-a,body.kadis-hp #pMou .ph-a,body.kadis-hp #pObjek .fcard>.fld:not(:first-child),body.kadis-hp #pMou .fcard>.fld:not(:first-child){display:none!important}
 body.kadis-hp #pTrx .fcard,body.kadis-hp #pObjek .fcard,body.kadis-hp #pMou .fcard{grid-template-columns:1fr}
+body.kadis-hp .hx-ul li{font-size:18px;font-weight:600;padding:10px 0}
+body.kadis-hp .hx-ul li span{font-size:24px;font-weight:800;color:var(--ttl)}
 body.kadis-hp .dl-q{width:100%;margin:0 0 10px}
 body.kadis-hp #tKpi.kpi{display:block}
 body.kadis-hp .srow .si{width:20px;height:20px;flex:none}
@@ -1610,7 +1612,7 @@ function kpiHomeAdmin(d, nfx) {
   var warna = function (p) { return p >= 80 ? '#2e9e66' : p >= 50 ? '#f0a84a' : '#e4573d'; };
   var b = '<div class="hx hx-b">' +
     (KHP() ? '' : '<div class="hx-card"><h3 class="hx-t">Realisasi Pembayaran</h3><div class="hx-big">' + pr + '<small>%</small></div><div class="hx-gauge">' + gaugeSvg(d.realisasi) + '<span>Piutang ' + rp(d.piutang) + '</span></div></div>') +
-    '<div class="hx-card"><h3 class="hx-t">Wajib Retribusi</h3><div class="hx-big">' + nfx(d.wajib) + '</div><ul class="hx-ul"><li><i></i>Wajib retribusi MOU<span>' + nfx(d.mou) + '</span></li><li><i></i>Sudah ditandatangani<span>' + nfx(d.mouTtd) + '</span></li><li><i></i>Non-MOU<span>' + nfx(d.nonMou) + '</span></li></ul>' + (KHP() ? '' : '<button type="button" class="hx-btn" data-nav="objek">Lihat Objek</button>') + '</div>' +
+    '<div class="hx-card"><h3 class="hx-t">Wajib Retribusi</h3><div class="hx-big">' + nfx(d.wajib) + '</div><ul class="hx-ul">' + (KHP() ? '<li><i></i>Non MOU<span>' + nfx(d.nonMou) + '</span></li><li><i></i>Wajib MOU<span>' + nfx(d.mou) + '</span></li><li><i></i>Sudah MOU<span>' + nfx(d.mouTtd) + '</span></li></ul>' : '<li><i></i>Wajib retribusi MOU<span>' + nfx(d.mou) + '</span></li><li><i></i>Sudah ditandatangani<span>' + nfx(d.mouTtd) + '</span></li><li><i></i>Non-MOU<span>' + nfx(d.nonMou) + '</span></li></ul>') + (KHP() ? '' : '<button type="button" class="hx-btn" data-nav="objek">Lihat Objek</button>') + '</div>' +
     (kec.length ? '<div class="hx-card hx-kec"><h3 class="hx-t l">Realisasi per Kecamatan</h3><div class="hx-sub">Terbayar dibanding ditetapkan, tertinggi lebih dulu</div>' + kec.map(function (k) { return '<div class="hx-kr"><span>' + esc(k.n) + '</span><i><u style="width:' + Math.min(100, k.p) + '%;background:' + warna(k.p) + '"></u></i><b>' + String(k.p).replace('.', ',') + '%</b></div>'; }).join('') + '</div>' : '<div class="hx-card hx-kec"><h3 class="hx-t l">Realisasi per Kecamatan</h3><div class="hx-sub">Belum ada data kecamatan.</div></div>') + '</div>';
   var c = '<div class="hx hx-c"><div class="hx-pills">' +
     '<button type="button" class="hx-pill dk" data-go="hCek"><span class="hx-ring">' + nfx(d.cekTotal) + '</span><span><b>Pembayaran perlu dicek</b><span class="d">' + (d.cekTotal ? 'Ketuk untuk melihat daftar' : 'Tidak ada yang perlu dicek') + '</span></span></button>' +
@@ -1922,7 +1924,7 @@ async function pageMou() {
   var host = $('#pMou');
   if (!$('#mAdd')) {
     host.innerHTML = kepala('MOU Retribusi', '<button class="btn" id="mCetak">' + ico('doc') + 'Cetak Laporan</button><button class="btn primary" id="mAdd">' + ico('plus') + 'Tambah MOU</button>') +
-      '<div class="fcard">' + fcari('mQ', 'Cari nama, no. MOU, kelurahan/desa') + selKec('mKec') +
+      '<div class="fcard">' + fcari('mQ', 'Cari nama, no. MOU, desa, kecamatan') + selKec('mKec') +
       fld('Jenis objek', '<select id="mJenis"></select>') + fld('Kelurahan/Desa', '<select id="mKel"></select>') +
       fld('Status penandatanganan', '<select id="mTtd"><option value="">Semua status penandatanganan</option><option value="Sudah">Sudah Ditandatangani</option><option value="Belum">Belum Ditandatangani</option></select>') +
       '</div>' +
@@ -1946,7 +1948,7 @@ function filterMou() {
   return urutkan(S.mou, 'mou', PETA_MOU).filter(function (m) {
     if (kec && m.kec !== kec) return false; if (jn && m.jenis !== jn) return false; if (kl && m.kel !== kl) return false;
     if (tt && (!!(m.noMou1 && m.ttd === 'Sudah') !== (tt === 'Sudah'))) return false;
-    return !q || (m.nama + ' ' + m.noMou1 + ' ' + m.noMou2 + ' ' + m.id + ' ' + m.kel).toLowerCase().indexOf(q) >= 0;
+    return !q || (m.nama + ' ' + m.noMou1 + ' ' + m.noMou2 + ' ' + m.id + ' ' + m.kel + ' ' + m.kec).toLowerCase().indexOf(q) >= 0;
   });
 }
 function listMou() {
