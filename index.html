@@ -894,8 +894,11 @@ body.vw-buka{overflow:hidden}
 #kal .kal-f button:hover{background:#eef6f2}
 input[type=date]{cursor:pointer}
 /* ----- Kepala Dinas di HP: tampilan ringkas ----- */
-body.kadis-hp .nav button[data-go=referensi],body.kadis-hp #btnSet,body.kadis-hp #btnPub,body.kadis-hp #btnKelola,body.kadis-hp .urutm{display:none!important}
-body.kadis-hp #pTrx .ph-a,body.kadis-hp #pTrx .fcard,body.kadis-hp #pTrx .tcard{display:none!important}
+body.kadis-hp .nav button[data-go=referensi],body.kadis-hp .nav button[data-go=piutang],body.kadis-hp #btnSet,body.kadis-hp #btnPub,body.kadis-hp #btnKelola,body.kadis-hp .urutm{display:none!important}
+body.kadis-hp #pTrx .ph-a,body.kadis-hp #pTrx .fcard>.fld:not(:nth-child(2)),body.kadis-hp #pTrx .tcard{display:none!important}
+body.kadis-hp #pObjek .ph-a,body.kadis-hp #pMou .ph-a,body.kadis-hp #pObjek .fcard>.fld:not(:first-child),body.kadis-hp #pMou .fcard>.fld:not(:first-child){display:none!important}
+body.kadis-hp #pTrx .fcard,body.kadis-hp #pObjek .fcard,body.kadis-hp #pMou .fcard{grid-template-columns:1fr}
+body.kadis-hp .dl-q{width:100%;margin:0 0 10px}
 body.kadis-hp #tKpi.kpi{display:block}
 body.kadis-hp .srow .si{width:20px;height:20px;flex:none}
 body.kadis-hp .srow>.si{color:#7d8f85}
@@ -1521,6 +1524,7 @@ window.addEventListener('resize', function () {
 function go(p) {
   if (p === 'akun' && !(S.user && S.user.role === 'ADMIN')) p = 'home';   // Kelola Akun hanya untuk Admin DLH
   if (p === 'set' && LIHAT() || KHP() && (p === 'referensi' || p === 'publikasi')) p = 'home';
+  if (KHP() && p === 'piutang') p = 'trx';   // di HP, piutang digabung ke halaman Transaksi
   S.page = p; document.body.classList.toggle('hal-home', p === 'home'); document.body.setAttribute('data-hal', p);
   if ($('#fabTrx')) $('#fabTrx').hidden = !(PTG() && (p === 'home' || p === 'trx'));
   ['home', 'objek', 'mou', 'trx', 'piutang', 'referensi', 'publikasi', 'set', 'akun'].forEach(function (x) {
@@ -2247,7 +2251,7 @@ async function pageTrx() {
   if (!$('#tAdd')) {
     var bCetak = (SEMUA() ? '<button class="btn" id="tRekap">' + ico('chart') + 'Rekap Penerimaan</button>' : '') +
       '<button class="btn" id="tCetak">' + ico('doc') + 'Cetak (sesuai filter)</button>' + (PTG() ? '' : '<button class="btn" id="tCetakThn">' + ico('doc') + 'Cetak Tahunan</button>') + '<button class="btn" id="tCetakMgg">' + ico('doc') + 'Cetak Mingguan</button>';
-    host.innerHTML = kepala('Transaksi Retribusi', (PTG() ? '' : bCetak) + '<button class="btn primary" id="tAdd">' + ico('plus') + (PTG() ? 'Tambah' : 'Tambah Transaksi') + '</button>') +
+    host.innerHTML = kepala(KHP() ? 'Transaksi dan Piutang' : 'Transaksi Retribusi', (PTG() ? '' : bCetak) + '<button class="btn primary" id="tAdd">' + ico('plus') + (PTG() ? 'Tambah' : 'Tambah Transaksi') + '</button>') +
       (PTG() ? pilPeriodePtg('t') + '<div class="kpi" id="tKpi"></div><div class="fcard">' + fcari('tQ', 'Cari transaksi') + '</div>' :
         '<div class="fcard">' + fcari('tQ', 'Cari nama, no. bukti, atau kelurahan/desa') +
         fld('Periode', '<select id="tBulan" aria-label="Bulan"><option value="">Semua bulan</option>' + S.ref.periode.map(function (p) { return '<option value="' + p.v + '">' + esc(p.t) + '</option>'; }).join('') + '</select>') +
@@ -2280,6 +2284,7 @@ async function pageTrx() {
   var r = await ambilSWR('trx|' + JSON.stringify(f), function () { return api('api_trxList', S.token, f); }, pageTrx, 'trx');
   if (!r) return; S.trx = r;
   listTrx();
+  if (KHP()) muatPiutangKadis();
   if (!(S.objek || []).length && r.some(function (t) { return !t.kel; })) muatObjekCepat().then(function () { if (S.page === 'trx') listTrx(); });
 }
 /** Pilihan kelurahan/desa pada filter Transaksi (mengikuti kecamatan terpilih), berdasarkan daftar objek. */
@@ -2330,6 +2335,36 @@ function formEditTrx(t) {
     } catch (x) { formErr(x.message); $('#e_simpan').disabled = false; } finally { busy(false); }
   };
 }
+/** Kepala Dinas di HP: piutang mengikuti bulan terpilih di halaman Transaksi ("Semua bulan" = tahun berjalan). Hasil: [tahun, bulan]. */
+function kunciPiutangKadis() { var v = $('#tBulan').value; return v ? [v.slice(0, 4), Number(v.slice(5))] : [S.ref.periodeIni.slice(0, 4), 0]; }
+async function muatPiutangKadis() {
+  var k = kunciPiutangKadis(), kunci = k.join('|');
+  var d = await ambilSWR('piut|' + kunci, function () { return api('api_piutang', S.token, k[0], k[1]); }, muatPiutangKadis, 'trx');
+  if (!d || S.page !== 'trx' || !KHP() || kunciPiutangKadis().join('|') !== kunci) return;   // bulan sudah diganti selagi memuat
+  S.piutKadis = { kunci: kunci, d: d }; S.piutang = d; listTrx();
+}
+/** 'piu' = urut piutang terbesar, 'obp' = urut nama. Bisa dicari; ketuk baris untuk rincian. */
+function daftarPiutangKadis(jenis) {
+  var pk = S.piutKadis; if (!pk || pk.kunci !== kunciPiutangKadis().join('|')) return;
+  S.piutang = pk.d;
+  var nf = function (n) { return new Intl.NumberFormat('id-ID').format(n); }, maks = 200;
+  var semua = pk.d.rows.slice().sort(jenis === 'obp' ? function (a, b) { return a.nama.localeCompare(b.nama); } : function (a, b) { return b.piutang - a.piutang; });
+  modal(jenis === 'obp' ? 'Objek Berpiutang' : 'Total Piutang', '<div class="dl-sum">' + esc(labelPiutang()) + ' · ' + nf(semua.length) + ' objek · <b>' + rp(pk.d.piutang) + '</b></div>' +
+    '<input class="dl-q" id="dlQ" type="search" placeholder="Cari nama, ID, atau wilayah" aria-label="Cari piutang"><div class="dl card" id="dlB" style="background:#fff;padding:4px 14px"></div><p class="note" id="dlN"></p>');
+  var isi = function () {
+    var q = $('#dlQ').value.trim().toLowerCase();
+    var rows = semua.filter(function (r) { return !q || (r.nama + ' ' + r.id + ' ' + r.kel + ' ' + r.kec).toLowerCase().indexOf(q) >= 0; });
+    $('#dlB').innerHTML = rows.length ? rows.slice(0, maks).map(function (r) {
+      return '<div class="dl-r" data-pt="' + esc(r.id) + '" role="button" tabindex="0" style="cursor:pointer"><div class="dl-k">' + esc(r.nama) + '<div class="mut">' + esc([kelPendek(r.kel), r.kec].filter(Boolean).join(' • ')) + '</div></div><div class="dl-v mrh">' + nf(r.piutang) + '</div></div>';
+    }).join('') : '<div class="empty">Tidak ada data.</div>';
+    $('#dlN').textContent = rows.length > maks ? 'Menampilkan ' + maks + ' dari ' + nf(rows.length) + ' objek. Gunakan pencarian untuk menemukan objek lain.' : '';
+  };
+  $('#dlQ').oninput = isi; isi();
+  $('#dlB').onclick = function (e) {
+    var b = e.target.closest('[data-pt]'); if (!b) return;
+    var r = semua.filter(function (x) { return x.id === b.dataset.pt; })[0]; if (r) detailPiutang(r);
+  };
+}
 function listTrx() {
   var r = urutkan(S.trx, 'trx', PETA_TRX), nf = function (n) { return new Intl.NumberFormat('id-ID').format(n); };
   var total = r.reduce(function (a, t) { return a + t.jumlah; }, 0);
@@ -2339,10 +2374,14 @@ function listTrx() {
   if (KHP()) {
     var perT = $('#tBulan').value ? periodeLabel($('#tBulan').value) : 'Semua bulan';
     var brs = function (k, ic, l, v) { return '<div class="srow" data-kpi="' + k + '" role="button" tabindex="0"><span class="sic">' + ico(ic) + '</span><div class="sl">' + l + '<small>' + esc(perT) + '</small></div><span class="sv">' + v + '</span>' + ico('chevR') + '</div>'; };
-    $('#tKpi').innerHTML = '<div class="srows">' + brs('tot', 'wallet', 'Total diterima', rp(total)) + brs('jml', 'swap', 'Jumlah transaksi', nf(r.length)) + '</div><p class="note">Ketuk blok untuk melihat detail.</p>';
+    var pk = S.piutKadis && S.piutKadis.kunci === kunciPiutangKadis().join('|') ? S.piutKadis.d : null, tkP = $('#tBulan').value ? perT : 'Tahun ' + kunciPiutangKadis()[0];
+    var brsP = function (k, ic, l, v) { return '<div class="srow red" data-kpi="' + k + '" role="button" tabindex="0"><span class="sic">' + ico(ic) + '</span><div class="sl">' + l + '<small>' + esc(tkP) + '</small></div><span class="sv">' + (pk ? v : '…') + '</span>' + ico('chevR') + '</div>'; };
+    $('#tKpi').innerHTML = '<div class="srows">' + brs('tot', 'wallet', 'Total diterima', rp(total)) + brs('jml', 'swap', 'Jumlah transaksi', nf(r.length)) + '</div>' +
+      '<div class="srows">' + brsP('piu', 'piutang', 'Total piutang', pk ? rp(pk.piutang) : '') + brsP('obp', 'users', 'Objek berpiutang', pk ? nf(pk.rows.length) : '') + '</div><p class="note">Ketuk blok untuk melihat detail.</p>';
   }
   $('#tKpi').onclick = function (e) {
     var kp = e.target.closest('[data-kpi]'); if (!kp) return;
+    if (kp.dataset.kpi === 'piu' || kp.dataset.kpi === 'obp') { daftarPiutangKadis(kp.dataset.kpi); return; }
     var nf2 = function (n) { return new Intl.NumberFormat('id-ID').format(n); }, tt = S.trx || [];
     if (kp.dataset.kpi === 'jml') modalDaftar('Jumlah Transaksi', nf2(tt.length) + ' transaksi', tt.map(function (t) { return { k: esc(t.nama), s: tglID(t.tanggal), v: nf2(t.jumlah) }; }));
     else {
@@ -2858,7 +2897,7 @@ function detailPiutang(r) {
     kv('Periode', esc(labelPiutang())) + kv('Tarif/bln', nf(r.tarif)) + kv('Ditetapkan', nf(r.ditetapkan)) + kv('Terbayar', nf(r.terbayar)) +
     kv('Piutang', '<b style="color:var(--red)">' + nf(r.piutang) + '</b>') + kv('Keterangan', esc(ketPiutang(r))) +
     '</dl></div>' + (r.terbayar > 0 ? '<button class="btn block" id="dpCetak" style="margin-top:10px">🖨 Cetak Bukti Pembayaran</button>' : '') +
-    '<button class="btn primary block" id="dpBayar" style="margin-top:10px">+ Bayar</button>');
+    (LIHAT() ? '' : '<button class="btn primary block" id="dpBayar" style="margin-top:10px">+ Bayar</button>'));
   if ($('#dpCetak')) $('#dpCetak').onclick = async function () {
     var f = d.bulan ? { bulan: d.tahun + '-' + String(d.bulan).padStart(2, '0'), q: r.id } : { dari: d.tahun + '-01-01', sampai: d.tahun + '-12-31', q: r.id };
     var l = await jalan(function () { return api('api_trxList', S.token, f); });
@@ -2871,7 +2910,7 @@ function detailPiutang(r) {
     }).join('') + '</div>');
     $('#ov .sheet').onclick = function (e) { var b = e.target.closest('[data-ci]'); if (b) cetakKwitansi(l[Number(b.dataset.ci)]); };
   };
-  $('#dpBayar').onclick = async function () {
+  if ($('#dpBayar')) $('#dpBayar').onclick = async function () {
     if (!(await muatObjekCepat())) return;
     var o = S.objek.filter(function (z) { return z.id === r.id; })[0]; if (!o) return;
     closeModal(); formTrx(o, d.bulan ? d.tahun + '-' + String(d.bulan).padStart(2, '0') : null);
