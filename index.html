@@ -1700,7 +1700,7 @@ async function pageObjek() {
   var host = $('#pObjek');
   if (!$('#oQ')) {
     host.innerHTML = kepala('Objek Retribusi', '<button class="btn" id="oCetak">' + ico('doc') + 'Cetak Laporan</button><button class="btn primary" id="oAdd">' + ico('plus') + 'Tambah Objek</button>') +
-      '<div class="fcard">' + fcari('oQ', 'Cari nama, ID, atau alamat') + selKec('oKec') +
+      '<div class="fcard">' + fcari('oQ', 'Cari nama, ID, alamat, kecamatan') + selKec('oKec') +
       fld('Jenis objek', '<select id="oJenis"><option value="">Semua jenis objek</option>' + S.ref.jenis.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select>') +
       fld('Kelurahan/Desa', '<select id="oKel"></select>') + (PTG() ? '' : fld('Status MOU', '<select id="oMou"><option value="">Semua status MOU</option>' + Object.keys(S.ref.statusMou).map(function (k) { return '<option>' + esc(S.ref.statusMou[k]) + '</option>'; }).join('') + '</select>')) +
       '</div>' +
@@ -1734,7 +1734,7 @@ function resetObjek() { if (PTG()) S.lim.o = 100; listObjek(); }
 function filterObjek() {
   var q = $('#oQ').value.trim().toLowerCase(), kec = $('#oKec') ? $('#oKec').value : '', mo = $('#oMou') ? $('#oMou').value : '', kl = $('#oKel') ? $('#oKel').value : '', jn = $('#oJenis').value;
   return urutkan(S.objek, 'objek', PETA_OBJEK).filter(function (o) {
-    return (!PTG() || o.tarifEfektif > 0) && (!kec || o.kec === kec) && (!jn || o.jenis === jn) && (!mo || o.statusMou === mo) && (!kl || o.kel === kl) && (!q || (o.nama + ' ' + o.id + ' ' + o.alamat + ' ' + o.pj + ' ' + o.kel).toLowerCase().indexOf(q) >= 0);
+    return (!PTG() || o.tarifEfektif > 0) && (!kec || o.kec === kec) && (!jn || o.jenis === jn) && (!mo || o.statusMou === mo) && (!kl || o.kel === kl) && (!q || (o.nama + ' ' + o.id + ' ' + o.alamat + ' ' + o.pj + ' ' + o.kel + ' ' + o.kec).toLowerCase().indexOf(q) >= 0);
   });
 }
 function listObjek() {
