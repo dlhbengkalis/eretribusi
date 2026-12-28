@@ -18,7 +18,7 @@ if (window.BINGKAI) document.documentElement.className = 'bingkai';
 @font-face{font-family:"Inter";src:url("../fonts/Inter-var.woff") format("woff");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Urbanist";src:url("../fonts/Urbanist-var.woff") format("woff");font-weight:100 900;font-display:swap}
 :root{--g:#14684d;--g2:#0f5640;--gd:#0f3d2a;--gl:#e4f1ea;--ink:#1b2f27;--mut:#5f6f66;--line:#e2e9e4;--bg:#f3f6f2;--card:#fff;--gold:#f0b91a;--goldd:#b98705;
-  --red:#c0392b;--redl:#fdecea;--amb:#a86b00;--ambl:#fff4dc;--blue:#1d4ed8;--bluel:#e8effe;--r:18px;--sh:0 1px 2px rgba(15,61,42,.06),0 6px 20px rgba(15,61,42,.06)}
+--red:#c0392b;--redl:#fdecea;--amb:#a86b00;--ambl:#fff4dc;--blue:#1d4ed8;--bluel:#e8effe;--r:18px;--sh:0 1px 2px rgba(15,61,42,.06),0 6px 20px rgba(15,61,42,.06)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#dfe9dc;font-size:15px;line-height:1.45}
@@ -39,9 +39,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lg-top h1{font-size:31px;line-height:1.1;margin-top:8px;position:relative;z-index:1}.lg-top h1 em{color:var(--gold);font-style:normal}
 .lg-top p{opacity:.85;font-size:14px;margin:10px 0 0;position:relative;z-index:1;max-width:330px}
 .lg-card{background:#fff;margin:-46px 16px 0;border-radius:22px;padding:22px 18px;box-shadow:var(--sh);position:relative}
-.tabs{display:flex;background:var(--gl);border-radius:12px;padding:4px;margin-bottom:16px}
-.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-weight:600;color:var(--mut);cursor:pointer}
-.tabs button.on{background:#fff;color:var(--gd);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lg-h{font-size:18px;margin:2px 0 16px}
+.atau{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12.5px;margin:16px 0 12px}.atau:before,.atau:after{content:"";flex:1;height:1px;background:var(--line,#e3e8e3)}
+.btn.gbtn{background:#fff;border:1px solid #dadce0;color:#1f1f1f;gap:10px;font-weight:600}.btn.gbtn:hover{background:#f7f8f8}
+.ganti{text-align:center;font-size:14px;color:var(--mut);margin:14px 0 0}.ganti a{color:var(--g,#14684d);font-weight:700;text-decoration:none}.ganti.kecil{font-size:12.5px;margin-top:10px}
 .lg-foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 24px 26px}
 /* ---------- formulir ---------- */
 .f{margin-bottom:13px}.f label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
@@ -140,51 +141,65 @@ main{flex:1;padding:4px 16px 100px}
 </head>
 <body>
 <div class="app" id="app">
-  <div class="busy" id="busy" hidden></div>
+<div class="busy" id="busy" hidden></div>
 
-  <!-- ===== MASUK / DAFTAR ===== -->
-  <section class="lg" id="vLogin" hidden>
-    <div class="lg-top">
-      <div class="brand"><span class="logo"></span><div><b>E-Retribusi</b><small>DLH Kabupaten Bengkalis</small></div></div>
-      <div class="eb">Aplikasi Wajib Retribusi</div>
-      <h1>Lingkungan bersih,<br><em>retribusi tertib.</em></h1>
-      <p>Lihat tagihan retribusi kebersihan, kirim bukti bayar, dan ajukan layanan tanpa harus datang ke kantor UPT.</p>
-    </div>
-    <div class="lg-card">
-      <div class="tabs" role="tablist"><button class="on" data-tab="masuk" role="tab">Masuk</button><button data-tab="daftar" role="tab">Daftar</button></div>
-      <form id="fMasuk" autocomplete="on">
-        <div class="err" id="eMasuk" hidden></div>
-        <div class="f"><label for="mHp">Nomor HP</label><input id="mHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required></div>
-        <div class="f"><label for="mPw">Kata sandi</label><div class="pw"><input id="mPw" type="password" autocomplete="current-password" placeholder="Kata sandi" required><button type="button" data-lihat="mPw">Lihat</button></div></div>
-        <button class="btn pri blk" type="submit">Masuk</button>
-        <p style="font-size:13px;color:var(--mut);text-align:center;margin:14px 0 0">Lupa kata sandi? Hubungi petugas UPT kecamatan Anda untuk mengatur ulang.</p>
-      </form>
-      <form id="fDaftar" hidden autocomplete="on">
-        <div class="err" id="eDaftar" hidden></div>
-        <div class="f"><label for="dNama">Nama lengkap</label><input id="dNama" autocomplete="name" placeholder="Nama sesuai KTP" required maxlength="80"></div>
-        <div class="f"><label for="dHp">Nomor HP</label><input id="dHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai untuk masuk. Pastikan nomor aktif.</div></div>
-        <div class="f"><label for="dPw">Kata sandi</label><div class="pw"><input id="dPw" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required minlength="8"><button type="button" data-lihat="dPw">Lihat</button></div></div>
-        <button class="btn pri blk" type="submit">Daftar</button>
-        <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">Setelah mendaftar, hubungkan objek retribusi Anda dengan ID objek pada kuitansi atau stiker. Petugas UPT akan memverifikasinya.</p>
-      </form>
-    </div>
-    <div class="lg-foot">Dinas Lingkungan Hidup Kabupaten Bengkalis</div>
-  </section>
+<!-- ===== MASUK / DAFTAR ===== -->
+<section class="lg" id="vLogin" hidden>
+<div class="lg-top">
+<div class="brand"><span class="logo"></span><div><b>E-Retribusi</b><small>DLH Kabupaten Bengkalis</small></div></div>
+<div class="eb">Aplikasi Wajib Retribusi</div>
+<h1>Lingkungan bersih,<br><em>retribusi tertib.</em></h1>
+<p>Lihat tagihan retribusi kebersihan, kirim bukti bayar, dan ajukan layanan tanpa harus datang ke kantor UPT.</p>
+</div>
+<div class="lg-card">
+<h2 class="lg-h" id="lgJudul">Masuk ke akun Anda</h2>
+<form id="fMasuk" autocomplete="on">
+<div class="err" id="eMasuk" hidden></div>
+<div class="f"><label for="mHp">Nomor HP</label><input id="mHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required></div>
+<div class="f"><label for="mPw">Kata sandi</label><div class="pw"><input id="mPw" type="password" autocomplete="current-password" placeholder="Kata sandi" required><button type="button" data-lihat="mPw">Lihat</button></div></div>
+<button class="btn pri blk" type="submit">Masuk</button>
+</form>
+<form id="fDaftar" hidden autocomplete="on">
+<div class="err" id="eDaftar" hidden></div>
+<div class="f"><label for="dNama">Nama lengkap</label><input id="dNama" autocomplete="name" placeholder="Nama sesuai KTP" required maxlength="80"></div>
+<div class="f"><label for="dHp">Nomor HP</label><input id="dHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai untuk masuk. Pastikan nomor aktif.</div></div>
+<div class="f"><label for="dPw">Kata sandi</label><div class="pw"><input id="dPw" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required minlength="8"><button type="button" data-lihat="dPw">Lihat</button></div></div>
+<button class="btn pri blk" type="submit">Daftar</button>
+<p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">Setelah mendaftar, hubungkan objek retribusi Anda dengan ID objek pada kuitansi atau stiker. Petugas UPT akan memverifikasinya.</p>
+</form>
+<form id="fGoogle" hidden autocomplete="on">
+<div class="err" id="eGoogle" hidden></div>
+<div class="info" style="margin-bottom:14px"><div>Masuk dengan Google sebagai <b id="gMail"></b>. Lengkapi data berikut untuk membuat akun.</div></div>
+<div class="f"><label for="gNama">Nama lengkap</label><input id="gNama" autocomplete="name" placeholder="Nama sesuai KTP" required maxlength="80"></div>
+<div class="f"><label for="gHp">Nomor HP</label><input id="gHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai petugas UPT untuk menghubungi Anda.</div></div>
+<button class="btn pri blk" type="submit">Buat akun</button>
+<p class="ganti"><a href="#" data-ke="masuk">Batal</a></p>
+</form>
+<div id="gBlok">
+<div class="atau"><span>atau</span></div>
+<button type="button" class="btn blk gbtn" id="btnGoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gTeks">Masuk dengan Google</span></button>
+<p class="ganti" id="kDaftar">Belum punya akun? <a href="#" data-ke="daftar">Daftar</a></p>
+<p class="ganti" id="kMasuk" hidden>Sudah punya akun? <a href="#" data-ke="masuk">Masuk</a></p>
+<p class="ganti kecil" id="kLupa">Lupa kata sandi? Hubungi petugas UPT kecamatan Anda untuk mengatur ulang.</p>
+</div>
+</div>
+<div class="lg-foot">Dinas Lingkungan Hidup Kabupaten Bengkalis</div>
+</section>
 
-  <!-- ===== APLIKASI ===== -->
-  <section id="vMain" hidden style="flex:1;display:flex;flex-direction:column">
-    <header class="hd"><span class="logo"></span><h2 id="hdJudul">Beranda</h2><button class="ib" id="btnNotif" aria-label="Notifikasi"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="notifDot" hidden></span></button></header>
-    <main id="main"></main>
-    <nav class="nav" id="nav">
-      <button data-go="beranda" class="on"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Beranda</button>
-      <button data-go="tagihan"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Tagihan</button>
-      <button data-go="objek"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg>Objek</button>
-      <button data-go="layanan"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Layanan</button>
-      <button data-go="profil"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
-    </nav>
-  </section>
-  <div id="ovRoot"></div>
-  <div class="toast" id="toast" hidden></div>
+<!-- ===== APLIKASI ===== -->
+<section id="vMain" hidden style="flex:1;display:flex;flex-direction:column">
+<header class="hd"><span class="logo"></span><h2 id="hdJudul">Beranda</h2><button class="ib" id="btnNotif" aria-label="Notifikasi"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="notifDot" hidden></span></button></header>
+<main id="main"></main>
+<nav class="nav" id="nav">
+<button data-go="beranda" class="on"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Beranda</button>
+<button data-go="tagihan"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Tagihan</button>
+<button data-go="objek"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg>Objek</button>
+<button data-go="layanan"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Layanan</button>
+<button data-go="profil"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
+</nav>
+</section>
+<div id="ovRoot"></div>
+<div class="toast" id="toast" hidden></div>
 </div>
 <input type="file" id="fileIn" accept="image/*" hidden>
 <script>
@@ -244,12 +259,43 @@ function lembar(judul, isi) {
 function tutup() { var d = $('#ov'); if (d) d.remove(); S.foto = null; }
 
 /* ================= MASUK ================= */
-document.querySelectorAll('[data-tab]').forEach(function (b) {
-  b.onclick = function () {
-    document.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x === b); });
-    $('#fMasuk').hidden = b.dataset.tab !== 'masuk'; $('#fDaftar').hidden = b.dataset.tab !== 'daftar';
-  };
-});
+/* Formulir di layar masuk: 'masuk' (bawaan), 'daftar', atau 'google' (melengkapi akun baru dari Google) */
+function tampilForm(k) {
+  $('#fMasuk').hidden = k !== 'masuk'; $('#fDaftar').hidden = k !== 'daftar'; $('#fGoogle').hidden = k !== 'google';
+  $('#gBlok').hidden = k === 'google'; $('#kDaftar').hidden = k !== 'masuk'; $('#kLupa').hidden = k !== 'masuk'; $('#kMasuk').hidden = k !== 'daftar';
+  $('#lgJudul').textContent = { masuk: 'Masuk ke akun Anda', daftar: 'Buat akun baru', google: 'Lengkapi pendaftaran' }[k];
+  $('#gTeks').textContent = k === 'daftar' ? 'Daftar dengan Google' : 'Masuk dengan Google';
+  ['eMasuk', 'eDaftar', 'eGoogle'].forEach(function (i) { salahForm(i); });
+}
+document.addEventListener('click', function (e) { var a = e.target.closest('[data-ke]'); if (a) { e.preventDefault(); tampilForm(a.dataset.ke); } });
+
+/* Masuk dengan Google lewat Supabase Auth. Setelah kembali, token Google ditukar dengan sesi portal di server. */
+var SB_URL = 'https://crwbrcnlgelcaggbckte.supabase.co', SB_KUNCI = 'sb_publishable_UW6QiFvMDNcuX7I62r8ovg__Kz2dJUY', gToken = null;
+function jendelaUtama() { try { if (window.top !== window && window.top.location.origin === location.origin) return window.top; } catch (e) { /* lain asal */ } return window; }
+$('#btnGoogle').onclick = async function () {
+  var eId = $('#fDaftar').hidden ? 'eMasuk' : 'eDaftar'; salahForm(eId);
+  var aktif = false;
+  try { var st = await fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KUNCI } }).then(function (r) { return r.json(); }); aktif = !!(st.external && st.external.google); } catch (e) { aktif = false; }
+  if (!aktif) { salahForm(eId, 'Masuk dengan Google belum diaktifkan. Silakan gunakan nomor HP dan kata sandi.'); return; }
+  var w = jendelaUtama(), kembali = w.location.origin + w.location.pathname;
+  w.location.href = SB_URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(kembali);
+};
+function lengkapiGoogle(r) { tampilForm('google'); $('#gMail').textContent = r.email || 'akun Google'; $('#gNama').value = r.nama || ''; }
+$('#fGoogle').onsubmit = async function (e) {
+  e.preventDefault(); salahForm('eGoogle');
+  try { mulai(await api('daftarGoogle', gToken, { nama: $('#gNama').value, hp: $('#gHp').value })); toast('Akun dibuat. Selamat datang!'); } catch (x) { salahForm('eGoogle', x.message); }
+};
+async function kembaliDariGoogle() {
+  var h = new URLSearchParams(location.hash.slice(1)), at = h.get('access_token'), er = h.get('error_description') || h.get('error');
+  if (!at && !er) return false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* abaikan */ }
+  $('#vLogin').hidden = false; tampilForm('masuk');
+  if (er) { salahForm('eMasuk', 'Masuk dengan Google gagal: ' + er.replace(/\+/g, ' ')); return true; }
+  gToken = at;
+  try { var r = await api('masukGoogle', at); if (r && r.token) mulai(r); else lengkapiGoogle(r || {}); }
+  catch (x) { salahForm('eMasuk', x.message); }
+  return true;
+}
 document.querySelectorAll('[data-lihat]').forEach(function (b) {
   b.onclick = function () { var i = $('#' + b.dataset.lihat); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? 'Lihat' : 'Sembunyikan'; };
 });
@@ -264,7 +310,7 @@ $('#fDaftar').onsubmit = async function (e) {
 };
 function mulai(r) {
   S.token = r.token; S.akun = r.akun; store.set('wr_token', r.token);
-  $('#vLogin').hidden = true; $('#vMain').hidden = false; $('#mPw').value = ''; $('#dPw').value = '';
+  $('#vLogin').hidden = true; $('#vMain').hidden = false; $('#mPw').value = ''; $('#dPw').value = ''; gToken = null;
   go('beranda');
   if (r.akun.sandiSementara) setTimeout(function () { formSandi(true); }, 300);
 }
@@ -551,7 +597,7 @@ function hProfil() {
   $('#main').innerHTML = kerangka('Akun', 'Profil', 'Data akun wajib retribusi Anda.',
     '<div class="card" style="display:flex;gap:14px;align-items:center"><span class="tic c-g" style="width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-family:Urbanist;font-size:22px;font-weight:800">' + esc((a.nama || '?').charAt(0).toUpperCase()) + '</span><div><b style="font-size:17px">' + esc(a.nama) + '</b><div style="color:var(--mut);font-size:13.5px">' + hpTampil(a.hp) + (a.email ? ' · ' + esc(a.email) : '') + '</div></div></div>' +
     '<div class="card" style="padding:2px 15px">' +
-      [['ubah', 'user', 'Ubah nama dan surel'], ['sandi', 'kunci', 'Ganti kata sandi'], ['bukti', 'upload', 'Bukti bayar terkirim'], ['notif', 'info', 'Notifikasi']].map(function (x) { return '<div class="it" data-p="' + x[0] + '"><span class="tic c-g">' + ico(x[1]) + '</span><div class="tx"><b>' + x[2] + '</b></div>' + ico('kanan', 'color:var(--mut)') + '</div>'; }).join('') + '</div>' +
+      [['ubah', 'user', 'Ubah nama dan surel'], ['sandi', 'kunci', S.akun && S.akun.adaSandi === false ? 'Buat kata sandi' : 'Ganti kata sandi'], ['bukti', 'upload', 'Bukti bayar terkirim'], ['notif', 'info', 'Notifikasi']].map(function (x) { return '<div class="it" data-p="' + x[0] + '"><span class="tic c-g">' + ico(x[1]) + '</span><div class="tx"><b>' + x[2] + '</b></div>' + ico('kanan', 'color:var(--mut)') + '</div>'; }).join('') + '</div>' +
     '<button class="btn red blk" id="pKeluar">' + ico('keluar') + 'Keluar</button>' +
     '<p style="text-align:center;color:var(--mut);font-size:12px;margin-top:18px">E-Retribusi Wajib Retribusi · DLH Kabupaten Bengkalis</p>');
   $('#main').onclick = function (e) {
@@ -569,22 +615,24 @@ function formProfil() {
   };
 }
 function formSandi(wajib) {
-  lembar('Ganti Kata Sandi', (wajib ? '<div class="info amb" style="margin-bottom:12px">' + ico('info') + '<div>Anda masuk dengan kata sandi sementara dari petugas. Buat kata sandi baru sekarang.</div></div>' : '') +
-    '<div class="err" id="sErr" hidden></div><div class="f"><label>Kata sandi saat ini</label><input id="sLama" type="password" autocomplete="current-password"></div><div class="f"><label>Kata sandi baru</label><input id="sBaru" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></div><button class="btn pri blk" id="sSimpan">Simpan kata sandi</button>');
+  var baru = !!(S.akun && S.akun.adaSandi === false);
+  lembar(baru ? 'Buat Kata Sandi' : 'Ganti Kata Sandi', (baru ? '<div class="info" style="margin-bottom:12px">' + ico('info') + '<div>Akun Anda dibuat dengan Google. Buat kata sandi agar bisa juga masuk dengan nomor HP.</div></div>' : '') + (wajib ? '<div class="info amb" style="margin-bottom:12px">' + ico('info') + '<div>Anda masuk dengan kata sandi sementara dari petugas. Buat kata sandi baru sekarang.</div></div>' : '') +
+    '<div class="err" id="sErr" hidden></div>' + (baru ? '<input id="sLama" type="hidden" value="">' : '<div class="f"><label>Kata sandi saat ini</label><input id="sLama" type="password" autocomplete="current-password"></div>') + '<div class="f"><label>Kata sandi baru</label><input id="sBaru" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></div><button class="btn pri blk" id="sSimpan">Simpan kata sandi</button>');
   $('#sSimpan').onclick = async function () {
-    try { await api('gantiSandi', S.token, $('#sLama').value, $('#sBaru').value); S.akun.sandiSementara = false; tutup(); toast('Kata sandi diganti.'); }
+    try { await api('gantiSandi', S.token, $('#sLama').value, $('#sBaru').value); S.akun.sandiSementara = false; S.akun.adaSandi = true; tutup(); toast(baru ? 'Kata sandi dibuat.' : 'Kata sandi diganti.'); if (S.page === 'profil') go('profil'); }
     catch (x) { $('#sErr').textContent = x.message; $('#sErr').hidden = false; }
   };
 }
 
 /* ================= MULAI ================= */
 (async function () {
-  if (window.BINGKAI) { var bs = document.createElement('script'); bs.src = 'bingkai.js?v=2'; document.body.appendChild(bs); return; }
+  if (window.BINGKAI) { var bs = document.createElement('script'); bs.src = 'bingkai.js?v=3'; document.body.appendChild(bs); return; }
+  if (await kembaliDariGoogle()) return;
   var t = store.get('wr_token');
-  if (!t) { $('#vLogin').hidden = false; return; }
+  if (!t) { $('#vLogin').hidden = false; tampilForm('masuk'); return; }
   S.token = t;
   try { S.akun = await api('saya', t); $('#vMain').hidden = false; go('beranda'); }
-  catch (e) { $('#vLogin').hidden = false; if (!/Sesi/.test(e.message)) { S.token = t; salahForm('eMasuk', e.message); } }
+  catch (e) { $('#vLogin').hidden = false; tampilForm('masuk'); if (!/Sesi/.test(e.message)) { S.token = t; salahForm('eMasuk', e.message); } }
 })();
 if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 </script>
