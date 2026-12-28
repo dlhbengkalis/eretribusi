@@ -2,6 +2,11 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>/* Di komputer (layar lebar), aplikasi tampil di dalam bingkai ponsel: lihat bingkai.js */
+window.BINGKAI = (function () { try { return window.top === window && !/[?&]polos\b/.test(location.search) && matchMedia('(min-width:1100px)').matches && !matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } })();
+if (window.BINGKAI) document.documentElement.className = 'bingkai';
+</script>
+<style>html.bingkai body > :not(#bk){display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>E-Retribusi Wajib Retribusi</title>
 <meta name="theme-color" content="#0f3d2a">
@@ -574,6 +579,7 @@ function formSandi(wajib) {
 
 /* ================= MULAI ================= */
 (async function () {
+  if (window.BINGKAI) { var bs = document.createElement('script'); bs.src = 'bingkai.js?v=1'; document.body.appendChild(bs); return; }
   var t = store.get('wr_token');
   if (!t) { $('#vLogin').hidden = false; return; }
   S.token = t;
