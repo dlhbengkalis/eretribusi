@@ -29,21 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(min-width:700px){body{background:radial-gradient(circle at 20% 10%,#eaf3ea,#d5e4d6 70%)}.app{min-height:calc(100% - 40px);margin:20px auto;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(15,61,42,.18)}}
 .si{width:20px;height:20px;flex:none}
 /* ---------- masuk ---------- */
-.lg{flex:1;display:flex;flex-direction:column}
-.lg-top{background:linear-gradient(160deg,#0f3d2a,#14684d 70%,#1f7d58);color:#fff;padding:28px 22px 70px;position:relative;overflow:hidden}
-.lg-top:after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(240,185,26,.14)}
-.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .logo{width:44px;height:44px;border-radius:12px;background:#fff url("../logo.svg") center/76% no-repeat;flex:none}
-.brand b{font-family:"Urbanist";font-size:20px;display:block}.brand small{opacity:.8;font-size:12px}
-.lg-top .eb{margin-top:30px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;position:relative;z-index:1}
-.lg-top h1{font-size:31px;line-height:1.1;margin-top:8px;position:relative;z-index:1}.lg-top h1 em{color:var(--gold);font-style:normal}
-.lg-top p{opacity:.85;font-size:14px;margin:10px 0 0;position:relative;z-index:1;max-width:330px}
-.lg-card{background:#fff;margin:-46px 16px 0;border-radius:22px;padding:22px 18px;box-shadow:var(--sh);position:relative}
-.lg-h{font-size:18px;margin:2px 0 16px}
-.atau{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12.5px;margin:16px 0 12px}.atau:before,.atau:after{content:"";flex:1;height:1px;background:var(--line,#e3e8e3)}
-.btn.gbtn{background:#fff;border:1px solid #dadce0;color:#1f1f1f;gap:10px;font-weight:600}.btn.gbtn:hover{background:#f7f8f8}
-.ganti{text-align:center;font-size:14px;color:var(--mut);margin:14px 0 0}.ganti a{color:var(--g,#14684d);font-weight:700;text-decoration:none}.ganti.kecil{font-size:12.5px;margin-top:10px}
-.lg-foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 24px 26px}
 /* ---------- formulir ---------- */
 .f{margin-bottom:13px}.f label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:#f7faf8;border-radius:12px;padding:12px 13px;outline:none;font-size:15px}
@@ -138,6 +124,7 @@ main{flex:1;padding:4px 16px 100px}
 .nt.new b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:middle}
 @media print{body *{visibility:hidden}.kw,.kw *{visibility:visible}.kw{position:fixed;left:0;top:0;width:100%;border:0}}
 </style>
+<link rel="stylesheet" href="masuk.css?v=1">
 </head>
 <body>
 <div class="app" id="app">
@@ -145,24 +132,24 @@ main{flex:1;padding:4px 16px 100px}
 
 <!-- ===== MASUK / DAFTAR ===== -->
 <section class="lg" id="vLogin" hidden>
-<div class="lg-top">
+<div class="lg-top"><i class="daun d1"></i><i class="daun d2"></i>
 <div class="brand"><span class="logo"></span><div><b>E-Retribusi</b><small>DLH Kabupaten Bengkalis</small></div></div>
 <div class="eb">Aplikasi Wajib Retribusi</div>
-<h1>Lingkungan bersih,<br><em>retribusi tertib.</em></h1>
+<h1>Retribusi tertib,<br><em>Lingkungan bersih.</em></h1>
 <p>Lihat tagihan retribusi kebersihan, kirim bukti bayar, dan ajukan layanan tanpa harus datang ke kantor UPT.</p>
 </div>
 <div class="lg-card">
 <h2 class="lg-h" id="lgJudul">Masuk ke akun Anda</h2>
 <form id="fMasuk" autocomplete="on">
 <div class="err" id="eMasuk" hidden></div>
-<div class="f"><label for="mHp">Nomor HP</label><input id="mHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required></div>
+<div class="f ikon-hp"><label for="mHp">Nomor HP</label><input id="mHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required></div>
 <div class="f"><label for="mPw">Kata sandi</label><div class="pw"><input id="mPw" type="password" autocomplete="current-password" placeholder="Kata sandi" required><button type="button" data-lihat="mPw">Lihat</button></div></div>
 <button class="btn pri blk" type="submit">Masuk</button>
 </form>
 <form id="fDaftar" hidden autocomplete="on">
 <div class="err" id="eDaftar" hidden></div>
 <div class="f"><label for="dNama">Nama lengkap</label><input id="dNama" autocomplete="name" placeholder="Nama sesuai KTP" required maxlength="80"></div>
-<div class="f"><label for="dHp">Nomor HP</label><input id="dHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai untuk masuk. Pastikan nomor aktif.</div></div>
+<div class="f ikon-hp"><label for="dHp">Nomor HP</label><input id="dHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai untuk masuk. Pastikan nomor aktif.</div></div>
 <div class="f"><label for="dPw">Kata sandi</label><div class="pw"><input id="dPw" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required minlength="8"><button type="button" data-lihat="dPw">Lihat</button></div></div>
 <button class="btn pri blk" type="submit">Daftar</button>
 <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">Setelah mendaftar, hubungkan objek retribusi Anda dengan ID objek pada kuitansi atau stiker. Petugas UPT akan memverifikasinya.</p>
@@ -171,7 +158,7 @@ main{flex:1;padding:4px 16px 100px}
 <div class="err" id="eGoogle" hidden></div>
 <div class="info" style="margin-bottom:14px"><div>Masuk dengan Google sebagai <b id="gMail"></b>. Lengkapi data berikut untuk membuat akun.</div></div>
 <div class="f"><label for="gNama">Nama lengkap</label><input id="gNama" autocomplete="name" placeholder="Nama sesuai KTP" required maxlength="80"></div>
-<div class="f"><label for="gHp">Nomor HP</label><input id="gHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai petugas UPT untuk menghubungi Anda.</div></div>
+<div class="f ikon-hp"><label for="gHp">Nomor HP</label><input id="gHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required><div class="hint">Dipakai petugas UPT untuk menghubungi Anda.</div></div>
 <button class="btn pri blk" type="submit">Buat akun</button>
 <p class="ganti"><a href="#" data-ke="masuk">Batal</a></p>
 </form>
