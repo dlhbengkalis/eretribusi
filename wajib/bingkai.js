@@ -53,7 +53,7 @@
     '#bk .aksi a{background:#14684d;color:#fff;padding:12px}#bk .aksi a:hover{background:#0f5640}' +
     '#bk .aksi button{border:0;background:none;color:#6b716d;font-size:13px;padding:4px}' +
     '#bk .ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;min-width:0;position:relative;padding:0;flex:none}' +
-    '#bk .phw{display:flex;justify-content:center;width:100%;overflow:hidden;flex:none}' +
+    '#bk .phw{display:flex;justify-content:center;width:100%;flex:none}' +
     '#bk .ph{width:410px;height:864px;flex:none;border-radius:58px;background:#151817;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.18),inset 0 0 0 2px #2b302d;transform-origin:center top;position:relative}' +
     '#bk .scr{width:390px;height:844px;border-radius:48px;overflow:hidden;background:#f3f6f2}' +
     '#bk .sb{height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 36px;font:600 15px Inter,sans-serif;color:#111;background:#f3f6f2}' +
@@ -61,7 +61,7 @@
     '#bk .isl{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#151817}' +
     '#bk .cap{color:#6b716d;font-size:13px;text-align:center;max-width:470px;margin:0}#bk .cap b{color:#1d1d1d}' +
     '#bk .cap span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#14684d;margin-right:6px}' +
-    '#bk .pesan{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:2;width:max-content;max-width:90%;margin:0;background:#fff4dc;color:#7a4d00;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.12)}' +
+    '#bk .pesan{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;width:max-content;max-width:90%;margin:0;background:#fff4dc;color:#7a4d00;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.12)}' +
     '#bk .rt{display:flex;flex-direction:column;gap:16px;overflow:auto;min-height:0}' +
     '#bk .box{background:#fbfbf9;border:1px solid #e6e7e2;border-radius:24px;padding:20px}' +
     '#bk .box h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;color:#6b716d;text-transform:uppercase}' +
@@ -86,7 +86,7 @@
     '<svg viewBox="0 0 64 14" aria-hidden="true"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M24 5a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zm3 3.2a5 5 0 0 1 6 0L30 12z"/><rect x="42" y="1" width="19" height="11" rx="3" fill="none" stroke="#111" stroke-width="1.5"/><rect x="44" y="3" width="14" height="7" rx="1.5"/></svg></div>' +
     '<iframe id="bkApp" src="./?polos=1" title="Aplikasi Wajib Retribusi"></iframe></div><div class="isl"></div></div></div>' +
     '<p class="pesan" id="bkPesan" hidden></p>' +
-    '<p class="cap"><span></span><b>Aplikasi asli dengan data sungguhan.</b> Pilih layar di kiri, atau ketuk langsung di dalam ponsel.</p></main>' +
+    '</main>' +
     '<aside class="rt"><div class="box"><h4>Sedang dilihat</h4><h2 id="bkJudul">Masuk</h2><p id="bkDesk"></p>' +
     '<a href="https://eretribusi.dlhbengkalis.id/">Aplikasi petugas E-Retribusi &#8599;</a></div>' +
     '<div class="box"><h4>Bahasa desain</h4><div class="sw"><div><i style="background:#14684d"></i>#14684D</div><div><i style="background:#0f3d2a"></i>#0F3D2A</div><div><i style="background:#f0b91a"></i>#F0B91A</div><div><i style="background:#f3f6f2"></i>#F3F6F2</div></div>' +
@@ -164,7 +164,7 @@
   q('#bkUlang').addEventListener('click', function () { aktif = ''; app.contentWindow.location.reload(); });
 
   var ph = q('#bkPh'), wr = q('#bkW');
-  function skala() { var s = Math.min(1, (innerHeight - 48 - 62) / 864, wr.clientWidth / 410); ph.style.transform = 'scale(' + s + ')'; wr.style.height = 864 * s + 'px'; }
+  function skala() { var s = Math.min(1.2, (innerHeight - 48) / 864, wr.clientWidth / 410); ph.style.transform = 'scale(' + s + ')'; ph.style.marginBottom = (864 * s - 864) + 'px'; wr.style.height = 864 * s + 'px'; }
   addEventListener('resize', skala); skala();
   addEventListener('scroll', function () { if (scrollY) scrollTo(0, 0); });
   function jam() { var d = new Date(); q('#bkJam').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
