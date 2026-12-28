@@ -1,0 +1,44 @@
+/* Tampilan layar Masuk / Daftar aplikasi Wajib Retribusi */
+.lg{flex:1;display:flex;flex-direction:column}
+.lg-top{background:linear-gradient(160deg,#0f3d2a,#14684d 70%,#1f7d58);color:#fff;padding:28px 22px 70px;position:relative;overflow:hidden}
+.lg-top:after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(240,185,26,.14)}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.brand b{font-family:"Urbanist";font-size:20px;display:block}.brand small{opacity:.8;font-size:12px}
+.lg-top .eb{margin-top:30px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;position:relative;z-index:1}
+.lg-top h1{font-size:31px;line-height:1.1;margin-top:8px;position:relative;z-index:1}.lg-top h1 em{color:var(--gold);font-style:normal}
+.lg-top p{opacity:.85;font-size:14px;margin:10px 0 0;position:relative;z-index:1;max-width:330px}
+.lg-card{background:#fff;margin:-46px 16px 0;border-radius:22px;padding:22px 18px;box-shadow:var(--sh);position:relative}
+.lg-h{font-size:18px;margin:2px 0 16px}
+.atau{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12.5px;margin:16px 0 12px}.atau:before,.atau:after{content:"";flex:1;height:1px;background:var(--line,#e3e8e3)}
+.btn.gbtn{background:#fff;border:1px solid #dadce0;color:#1f1f1f;gap:10px;font-weight:600}.btn.gbtn:hover{background:#f7f8f8}
+.ganti{text-align:center;font-size:14px;color:var(--mut);margin:14px 0 0}.ganti a{color:var(--g,#14684d);font-weight:700;text-decoration:none}.ganti.kecil{font-size:12.5px;margin-top:10px}
+.lg-foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 24px 26px}
+#vLogin .lg-top{background:radial-gradient(130% 90% at 100% 0%,rgba(52,174,112,.35) 0%,transparent 55%),linear-gradient(165deg,#0d4630 0%,#14684d 58%,#1c7955 100%);padding:30px 22px 80px}
+#vLogin .lg-top:after{right:-110px;top:-90px;width:330px;height:330px;background:none;border:1.5px solid rgba(255,255,255,.10);box-shadow:0 0 0 52px rgba(255,255,255,.035),0 0 0 53.5px rgba(255,255,255,.07)}
+#vLogin .daun{position:absolute;z-index:0;background:rgba(255,255,255,.09);border-radius:0 72% 0 72%;pointer-events:none}
+#vLogin .daun.d1{right:34px;top:122px;width:48px;height:48px;transform:rotate(-14deg)}
+#vLogin .daun.d2{right:-14px;top:232px;width:40px;height:40px;transform:rotate(28deg);background:rgba(255,255,255,.06)}
+#vLogin .logo{width:50px;height:50px;border-radius:14px;background-size:74%;box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.6)}
+#vLogin .brand b{font-size:21px;letter-spacing:-.01em}
+#vLogin .brand small{font-size:12.5px;opacity:.82}
+#vLogin .lg-top .eb{display:inline-block;margin-top:26px;padding:5px 12px;border-radius:999px;background:rgba(240,185,26,.16);border:1px solid rgba(240,185,26,.38);color:#f6c945;font-size:11px;letter-spacing:.1em}
+#vLogin .lg-top h1{font-size:32px;line-height:1.12;margin-top:14px;letter-spacing:-.015em}
+#vLogin .lg-top h1 em{color:#f6c945}
+#vLogin .lg-top p{font-size:14.5px;line-height:1.5;opacity:.88;max-width:345px;margin-top:12px}
+#vLogin .lg-card{margin:-56px 16px 0;border-radius:24px;padding:24px 20px 20px;box-shadow:0 18px 40px rgba(15,61,42,.14),0 2px 6px rgba(0,0,0,.04)}
+#vLogin .lg-h{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 18px;letter-spacing:-.01em}
+#vLogin .f{margin-bottom:15px}
+#vLogin .f label{font-size:13.5px;color:#46554d;margin-bottom:7px}
+#vLogin .f input{background:#f6f8f7;border:1px solid #e5eae7;border-radius:14px;padding:14px 15px;font-size:15.5px}
+#vLogin .f input:focus{background:#fff;border-color:var(--g)}
+#vLogin .f.ikon-hp input{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346554d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='2.6'/%3E%3Cpath d='M11 18.5h2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:15px center;background-size:20px}
+#vLogin .pw input{padding-right:96px}
+#vLogin .pw button{display:flex;align-items:center;gap:6px;right:8px;font-size:14px}
+#vLogin .pw button:before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314684d' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
+#vLogin .btn.pri{background:linear-gradient(180deg,#1b7a56,#13654a);box-shadow:0 8px 18px rgba(20,104,77,.28),inset 0 1px 0 rgba(255,255,255,.12);padding:15px 18px;border-radius:14px;font-size:16px}
+#vLogin .btn.pri:active{background:#0f5640}
+#vLogin .atau{margin:18px 0 14px;font-size:13px}
+#vLogin .btn.gbtn{border:1px solid #dfe4e1;border-radius:14px;padding:14px 18px;font-size:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#vLogin .ganti{font-size:15px;margin-top:16px}
+#vLogin .ganti.kecil{font-size:13px;line-height:1.5;margin-top:12px}
+#vLogin .info{border-radius:14px}
