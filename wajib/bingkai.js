@@ -84,7 +84,7 @@
     '<div class="aksi"><a href="./?polos=1" target="_blank" rel="noopener">&#9654;&nbsp; Buka aplikasi</a><button type="button" id="bkUlang">&#8635; Muat ulang</button></div></aside>' +
     '<main class="ctr"><div class="phw" id="bkW"><div class="ph" id="bkPh"><div class="scr"><div class="sb"><span id="bkJam"></span>' +
     '<svg viewBox="0 0 64 14" aria-hidden="true"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M24 5a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zm3 3.2a5 5 0 0 1 6 0L30 12z"/><rect x="42" y="1" width="19" height="11" rx="3" fill="none" stroke="#111" stroke-width="1.5"/><rect x="44" y="3" width="14" height="7" rx="1.5"/></svg></div>' +
-    '<iframe id="bkApp" src="./?polos=1" title="Aplikasi Wajib Retribusi"></iframe></div><div class="isl"></div></div></div>' +
+    '<iframe id="bkApp" src="./?polos=1' + (location.hash.length > 1 ? location.hash : '') + '" title="Aplikasi Wajib Retribusi"></iframe></div><div class="isl"></div></div></div>' +
     '<p class="pesan" id="bkPesan" hidden></p>' +
     '</main>' +
     '<aside class="rt"><div class="box"><h4>Sedang dilihat</h4><h2 id="bkJudul">Masuk</h2><p id="bkDesk"></p>' +
@@ -94,6 +94,7 @@
     '<div class="box"><h4>Cakupan</h4><div style="display:flex;gap:10px;align-items:baseline"><span class="big">' + flat.length + '</span><span style="color:#6b716d;font-size:13px">layar &amp; keadaan terhubung</span></div>' +
     '<p style="margin-top:10px">Masuk, beranda, tagihan, kirim bukti bayar dengan QRIS atau transfer, kuitansi, objek &amp; MOU, layanan, notifikasi, dan profil. Petugas memverifikasi lewat menu Wajib Retribusi di aplikasi E-Retribusi.</p></div></aside>';
   document.body.appendChild(bk);
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* abaikan */ } }
 
   var q = function (s) { return bk.querySelector(s); }, app = q('#bkApp');
   var tidur = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -116,7 +117,7 @@
     jeda = Date.now() + 1500;
     if (k === 'masuk' || k === 'daftar') {
       if (masuk) { pesan('Anda sedang masuk. Keluar lewat Profil untuk melihat layar ' + byKey[k][1] + '.'); return; }
-      w.tutup(); tandai(k); var t = w.document.querySelector('[data-tab=' + k + ']'); if (t) t.click(); return;
+      w.tutup(); tandai(k); if (w.tampilForm) w.tampilForm(k); return;
     }
     if (!masuk) { pesan('Masuk dulu ke aplikasi untuk membuka layar ' + byKey[k][1] + '.'); return; }
     w.tutup(); tandai(k);
@@ -156,7 +157,7 @@
     if (Date.now() < jeda) return;
     if (lg && !lg.hidden) { var fd = d.querySelector('#fDaftar'); return tandai(fd && !fd.hidden ? 'daftar' : 'masuk'); }
     var h = d.querySelector('#ov h2'), t = h ? h.textContent : '';
-    var peta = { 'Notifikasi': 'notif', 'Kirim Bukti Bayar': d.querySelector('#ov .on[data-m=QRIS]') ? 'qris' : 'bayar', 'Bukti Bayar Terkirim': 'bukti', 'Kuitansi': 'kuitansi', 'Hubungkan Objek': 'klaim', 'Ubah Profil': 'ubah', 'Ganti Kata Sandi': 'sandi' };
+    var peta = { 'Notifikasi': 'notif', 'Kirim Bukti Bayar': d.querySelector('#ov .on[data-m=QRIS]') ? 'qris' : 'bayar', 'Bukti Bayar Terkirim': 'bukti', 'Kuitansi': 'kuitansi', 'Hubungkan Objek': 'klaim', 'Ubah Profil': 'ubah', 'Ganti Kata Sandi': 'sandi', 'Buat Kata Sandi': 'sandi' };
     tandai(peta[t] || (h ? 'detail' : w.S.page));
   }, 400);
 
