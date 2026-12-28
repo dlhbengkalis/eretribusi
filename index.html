@@ -1524,6 +1524,7 @@ window.addEventListener('resize', function () {
   go(S.page);
 });
 function go(p) {
+  if (window.ERWajib && window.ERWajib.go(p)) return;   // menu Wajib Retribusi (wajib-admin.js)
   if (p === 'akun' && !(S.user && S.user.role === 'ADMIN')) p = 'home';   // Kelola Akun hanya untuk Admin DLH
   if (p === 'set' && LIHAT() || KHP() && (p === 'referensi' || p === 'publikasi')) p = 'home';
   if (KHP() && p === 'piutang') p = 'trx';   // di HP, piutang digabung ke halaman Transaksi
@@ -3566,6 +3567,7 @@ function akun() {
   };
 }
 
+window.ER = { S: S, $: $, esc: esc, rp: rp, modal: modal, closeModal: closeModal, toast: toast, jalan: jalan, kepala: kepala, tglID: tglID, keluarLokal: keluarLokal, go: function (p) { go(p); } };   // dipakai wajib-admin.js
 mulai();
 })();
 </script>
@@ -3586,5 +3588,6 @@ mulai();
   });
   window.addEventListener('appinstalled', function () { tunda = null; window.__tundaPasang = null; });
 })();
-</script></body>
+</script>
+<script src="wajib-admin.js"></script></body>
 </html>
